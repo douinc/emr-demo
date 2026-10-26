@@ -47,14 +47,26 @@ dotnet publish src/EmrDemo.App -c Release -r win-x64 --self-contained false -o o
 
 환자 목록의 `DEMO-09`~`DEMO-14`는 산과 서식 기록이다(Labor record Ⅱ, 수술기록 C/sec, 산전초음파 1st·
 2nd&3rd, Fetal echocardiography, Fetal Neurosonography). `DEMO-15`~`DEMO-18`은 정형외과·마취 종이 서식
-기록이다(초진기록지, 마취전 환자평가, 마취기록지, 회복실 기록지). 고르면 차트 칸 자리에 서식이 뜨고 중간 열이 숨는다.
-서식 정의는 루트의 `ob-forms*.js`·`paper-forms.js`·`surgery-forms-data.js`에서 `node windows/tools/export-ob-forms.mjs`로 만든
+기록이다(초진기록지, 마취전 환자평가, 마취기록지, 회복실 기록지). `DEMO-19`~`DEMO-22`는 응급의학과 서식 기록이다(응급실간호정보지,
+응급실 초진기록, 퇴원요약지, 응급환자진료의뢰서). 고르면 차트 칸 자리에 서식이 뜨고 중간 열이 숨는다.
+서식 정의는 루트의 `ob-forms*.js`·`paper-forms.js`·`surgery-forms-data.js`·`er-forms-data.js`에서 `node windows/tools/export-ob-forms.mjs`로 만든
 `src/EmrDemo.Core/Seed/forms.json`이다. 구조만 가져오고 예시 값은 버려 **모든 서식이 빈 상태로 시작**한다.
 
 종이 서식은 칸을 병합한 표(`table`)로 짠다. 라벨 칸·입력 칸 테두리, Mallampati 그림, 병원 로고(비식별화한
 "예시병원" 자리표시), 마취기록지 활력징후 그래프 격자는 두 모드 모두 직접 그린 장식이다(그래프는 빈 격자만 보이고
 입력은 받지 않는다). standard 모드에서 라벨 칸 글자와 머리글 환자 칸(등록번호·이름·성별/나이·진료과)은 `Label`이라
 UIA Text로 읽힌다. 환자 칸은 입력이 아니어서 저장 값이 없고, 성별·나이는 서식 정의의 예시 값(`patient`)이다.
+
+응급의학과 서식도 같은 표(`table`)로 짜고 몇 가지를 더 쓴다.
+
+- 화면형 서식(`look: "screen"`, 응급실간호정보지·응급실 초진기록): 처방 화면처럼 라벨 칸이 연한 파란색이다.
+- 필수 항목 라벨(칸 클래스 `req`): 빨간 글자.
+- 탭 줄(`tabs`): 모양만 그린 장식이다. 첫 탭이 열린 탭이고 다른 탭은 열리지 않는다(내용도 없다). UIA에 보이지 않는다.
+- 종이 서식 안의 행 추가 표(`grid` 블록): 산과 서식의 표와 같다(`DataGridView`, 키 `<서식id>.b<블록>`).
+- 칸보다 넓은 드롭다운은 칸 폭으로 줄인다.
+
+WPF판도 표 라벨 칸·큰 제목·머리글 환자 칸을 `TextBlock`(UIA Text)으로 놓고, 칸 바탕·테두리·탭 줄·로고·Mallampati 그림·그래프 격자를
+장식으로 그린다(전에는 WPF판 종이 서식에 라벨 칸 글자와 환자 칸이 보이지 않았다).
 
 | 스키마 | standard | custom | 저장 값 |
 |---|---|---|---|
