@@ -26,6 +26,8 @@
   function sign()          { return { c: 'sign' }; }
   function vlegend(o)      { return Object.assign({ c: 'vlegend' }, o); }
   function vchart(o)       { return Object.assign({ c: 'vchart' }, o); }
+  /* 탭 줄 : 화면의 탭 모양만 그린다(active 번째가 열린 탭). 다른 탭은 데모에서 열리지 않는다. */
+  function tabs(items, active) { return { c: 'tabs', items: items, active: active || 0 }; }
 
   /* ---------------- 블록 단축 생성기 ---------------- */
   var P = {
@@ -36,7 +38,9 @@
     box: function (label, h, val) {
       return P.table([null], [[L(label, { cls: 'bh' })], [C([D.ta(h, { val: val || '' })], { cls: 'bb' })]]);
     },
-    gap: function (h) { return { type: 'gap', h: h }; }
+    gap: function (h) { return { type: 'gap', h: h }; },
+    /* 행을 더하는 입력 표(ob-forms.js 의 grid 와 같다) */
+    grid: function (o) { return Object.assign({ type: 'grid' }, o); }
   };
 
   /* ---------------- DOM 유틸 ---------------- */
@@ -190,6 +194,13 @@
         return mark;
       }
       case 'sign': return el('span', 'pf-sign', '(서명)');
+      case 'tabs': {
+        var strip = el('div', 'pf-tabs');
+        spec.items.forEach(function (text, i) {
+          strip.appendChild(el('span', 'pf-tab' + (i === spec.active ? ' on' : ''), text));
+        });
+        return strip;
+      }
       case 'vlegend': return renderLegend(spec);
       case 'vchart': {
         var chart = el('div', 'pf-vchart');
@@ -243,7 +254,7 @@
     ctx = Object.assign({}, form.patient, ctx);
     if (ctx.sex || ctx.age) ctx.sexAge = (ctx.sex || '') + ' / ' + (ctx.age || '');
     container.innerHTML = '';
-    var fm = el('div', 'fm pf');
+    var fm = el('div', 'fm pf' + (form.look === 'screen' ? ' scr' : ''));
     var width = form.width || 760;
     var page = el('div', 'pf-page');
     page.style.width = px(width + 24);
@@ -264,6 +275,7 @@
           return;
         }
         case 'table': page.appendChild(renderTable(block, ctx, width)); return;
+        case 'grid': page.appendChild(global.OBForms.renderGrid(block)); return;
         default: throw new Error('unknown paper block ' + block.type);
       }
     });
@@ -273,5 +285,5 @@
 
   global.PaperForms = { render: render };
   global.PaperFormDSL = { P: P, L: L, C: C, f: f, lw: lw, pt: pt, ln: ln, vb: vb, hb: hb,
-    mallampati: mallampati, logo: logo, sign: sign, vlegend: vlegend, vchart: vchart };
+    mallampati: mallampati, logo: logo, sign: sign, vlegend: vlegend, vchart: vchart, tabs: tabs };
 })(window);

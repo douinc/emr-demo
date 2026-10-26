@@ -585,6 +585,7 @@ body{overflow:auto;}
 <script src="ob-forms-data.js"></script>
 <script src="paper-forms.js"></script>
 <script src="surgery-forms-data.js"></script>
+<script src="er-forms-data.js"></script>
 <script>
 (function () {
   var records = [
@@ -761,8 +762,8 @@ adv) 눈 세척 자주 시행하세요.`
     }
   ];
 
-  // 구조화 서식지(산과 OB_FORMS, 정형외과·마취 SURGERY_FORMS)를 기록 목록에 추가
-  (window.OB_FORMS || []).concat(window.SURGERY_FORMS || []).forEach(function (form) {
+  // 구조화 서식지(산과 OB_FORMS, 정형외과·마취 SURGERY_FORMS, 응급의학과 ER_FORMS)를 기록 목록에 추가
+  (window.OB_FORMS || []).concat(window.SURGERY_FORMS || [], window.ER_FORMS || []).forEach(function (form) {
     records.push({
       department: form.dept,
       summary: '[서식] ' + form.title,
