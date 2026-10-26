@@ -108,7 +108,7 @@ public sealed class FormRecordTests : IDisposable
 
         Assert.Equal(8 + FormCatalog.All.Count, patients.Count);
         Assert.Equal("보존", patients[0].ChartText);
-        Assert.Equal("DEMO-18", patients[^1].Id);
+        Assert.Equal("DEMO-22", patients[^1].Id);
     }
 
     [Fact]

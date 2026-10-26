@@ -19,18 +19,47 @@ static class PaperDrawing
 
     public static void Cell(Graphics g, LayoutItem item, Rectangle r)
     {
+        var screen = item.Style.HasFlag(CellStyle.Screen);
         if (item.Style.HasFlag(CellStyle.Label))
         {
-            using var back = new SolidBrush(FormMetrics.PaperLabel);
+            using var back = new SolidBrush(screen ? FormMetrics.ScreenLabel : FormMetrics.PaperLabel);
             g.FillRectangle(back, r);
         }
 
         if (!item.Style.HasFlag(CellStyle.NoBorder))
         {
             // 이웃 칸과 테두리 선을 공유한다(웹 border-collapse)
-            using var pen = new Pen(FormMetrics.PaperLine);
+            using var pen = new Pen(screen ? FormMetrics.ScreenLine : FormMetrics.PaperLine);
             g.DrawRectangle(pen, r.X, r.Y, r.Width, r.Height);
         }
+    }
+
+    /// <summary>라벨 칸 글자색: 필수 항목은 빨강(웹 td.req).</summary>
+    public static Color LabelColor(LayoutItem item) => item.Style.HasFlag(CellStyle.Required) ? FormMetrics.RequiredText : Color.Black;
+
+    /// <summary>탭 줄의 탭 하나(웹 .pf-tab). 열린 탭만 흰 바탕·빨간 굵은 글자이고, 장식이라 두 모드 모두 UIA에 보이지 않는다.</summary>
+    public static void Tab(Graphics g, LayoutItem item, Rectangle r)
+    {
+        var open = item.Control is TabsControl tabs && tabs.Active == item.OptionIndex;
+        using (var back = new SolidBrush(open ? Color.White : FormMetrics.TabFace))
+        {
+            g.FillRectangle(back, r);
+        }
+
+        using (var pen = new Pen(open ? FormMetrics.TabLine : FormMetrics.ScreenLine))
+        {
+            g.DrawLine(pen, r.Left, r.Bottom - 1, r.Left, r.Top);
+            g.DrawLine(pen, r.Left, r.Top, r.Right - 1, r.Top);
+            g.DrawLine(pen, r.Right - 1, r.Top, r.Right - 1, r.Bottom - 1);
+        }
+
+        using (var bottom = new Pen(FormMetrics.TabLine))
+        {
+            if (!open) g.DrawLine(bottom, r.Left, r.Bottom - 1, r.Right, r.Bottom - 1);
+        }
+
+        TextRenderer.DrawText(g, item.Text, open ? Theme.Bold : Theme.Font, r, open ? FormMetrics.RequiredText : Color.DimGray,
+            Keep | TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
     }
 
     /// <summary>custom 모드의 라벨 칸 글자. standard 모드는 같은 자리에 Label을 놓는다.</summary>
@@ -38,7 +67,7 @@ static class PaperDrawing
     {
         var font = item.Style.HasFlag(CellStyle.Big) ? Theme.Heading : item.Style.HasFlag(CellStyle.Bold) ? Theme.Bold : Theme.Font;
         var flags = CellText | (item.Style.HasFlag(CellStyle.Left) ? TextFormatFlags.Left : TextFormatFlags.HorizontalCenter);
-        TextRenderer.DrawText(g, item.Text, font, Rectangle.Inflate(r, -3, -1), Color.Black, flags);
+        TextRenderer.DrawText(g, item.Text, font, Rectangle.Inflate(r, -3, -1), LabelColor(item), flags);
     }
 
     public static void Image(Graphics g, string name, Rectangle r)

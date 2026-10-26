@@ -293,6 +293,25 @@ public class FormLayoutTests
     }
 
     [Fact]
+    public void ScreenForms_TileTabsAcrossTheLineAndMarkCellsAndRequiredLabels()
+    {
+        var items = Build("ernursing").Items;
+        var tabs = items.Where(i => i.Kind == LayoutKind.Tab).ToList();
+        var firstStrip = tabs.TakeWhile(t => t.Bounds.Y == tabs[0].Bounds.Y).ToList();
+
+        Assert.Equal(["1. 표준응급진료정보", "2. 응급실내역", "3. 입원내역", "4. 응급환자 전문의 진료내역", "NEDIS 전송 및 오류내역"],
+            firstStrip.Select(t => t.Text));
+        Assert.Equal([0, 1, 2, 3, 4], firstStrip.Select(t => t.OptionIndex));
+        Assert.Single(firstStrip.Select(t => t.Bounds.W).Distinct());
+        Assert.All(tabs, t => Assert.False(t.IsInteractive));
+        var cells = items.Where(i => i.Kind == LayoutKind.TableCell).ToList();
+        Assert.All(cells, c => Assert.True(c.Style.HasFlag(CellStyle.Screen)));
+        Assert.Contains(cells, c => c.Text == "환자번호" && c.Style.HasFlag(CellStyle.Required) && c.Style.HasFlag(CellStyle.Label));
+        Assert.DoesNotContain(Build("dcsummary").Items, i => i.Style.HasFlag(CellStyle.Screen));
+        Assert.Equal(["id", "name", "sexAge"], items.Where(i => i.Kind == LayoutKind.PatientField).Select(i => i.Text));
+    }
+
+    [Fact]
     public void HitTest_FindsInputUnderPoint()
     {
         var result = Build("labor2");

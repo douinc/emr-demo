@@ -10,8 +10,12 @@ public sealed record FormDefinition(
     int LabelWidth,
     string WrittenOnKey,
     IReadOnlyList<FormBlock> Blocks,
-    IReadOnlyDictionary<string, string>? Patient = null)
+    IReadOnlyDictionary<string, string>? Patient = null,
+    string? Look = null)
 {
+    /// <summary>화면형 서식(<c>look: "screen"</c>): 처방 화면처럼 라벨 칸을 연한 파란색으로 그린다. 없으면 종이 서식 모양이다.</summary>
+    public bool IsScreen => Look == "screen";
+
     /// <summary>
     /// 머리글 환자 칸(<see cref="PatientControl"/>)에 들어갈 값. 등록번호·이름·진료과는 환자 기록에서, 성별·나이는
     /// 서식 정의의 예시 값(<see cref="Patient"/>)에서 온다.
@@ -224,6 +228,7 @@ public sealed record TableCell(
 [JsonDerivedType(typeof(LineControl), "line")]
 [JsonDerivedType(typeof(VBoxControl), "vbox")]
 [JsonDerivedType(typeof(HBoxControl), "hbox")]
+[JsonDerivedType(typeof(TabsControl), "tabs")]
 public abstract record FormControl;
 
 /// <summary>W가 있으면 그 폭을 차지한다(빈 글자로 간격을 둘 때도 쓴다).</summary>
@@ -240,6 +245,9 @@ public sealed record LegendControl(int H, int Min, int Max) : FormControl;
 
 /// <summary>마취기록지 활력징후 그래프 칸(5분 칸 Columns개). 데모에서는 빈 격자만 그린다.</summary>
 public sealed record ChartControl(int Columns, int H, int Min, int Max) : FormControl;
+
+/// <summary>탭 줄 모양(Active 번째가 열린 탭). 장식이라 고르거나 바꿀 수 없고, 다른 탭의 내용은 없다.</summary>
+public sealed record TabsControl(IReadOnlyList<string> Items, int Active = 0) : FormControl;
 
 public abstract record ContainerControl(IReadOnlyList<FormControl> Items) : FormControl;
 
