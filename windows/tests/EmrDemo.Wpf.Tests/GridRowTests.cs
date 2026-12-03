@@ -51,8 +51,8 @@ public class PatientLabelTests
     [Fact]
     public void Label_IsIdNameDepartmentSeparatedByTwoSpaces()
     {
-        var patient = new Patient { Id = "DEMO-10", Name = "예시 환자 10", Department = "산부인과" };
+        var patient = new Patient { Id = "01204375", Name = "오수빈", Department = "산부인과" };
 
-        Assert.Equal("DEMO-10  예시 환자 10  산부인과", PatientLabel.For(patient));
+        Assert.Equal("01204375  오수빈  산부인과", PatientLabel.For(patient));
     }
 }

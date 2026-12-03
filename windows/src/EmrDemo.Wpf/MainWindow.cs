@@ -491,8 +491,7 @@ sealed class MainWindow : Window
     {
         _current = patient;
         _savedStatus.Text = "";
-        var index = _roster.FindIndex(p => p.Id == patient.Id);
-        Title = $"[접속정보 : Tester1] 처방관리 Ver. 2.0.0.122 : [ 예시 환자 {index + 1:00} ]" + (_elevated ? " (관리자)" : "");
+        Title = $"[접속정보 : {Roster.UserName}] 처방관리 Ver. 2.0.0.122 : [ {patient.Name} {patient.Id} ]" + (_elevated ? " (관리자)" : "");
         _patientNo.Text = patient.Id;
         _patientName.Text = patient.Name;
         _department.Text = patient.Department;

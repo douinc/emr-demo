@@ -335,9 +335,9 @@ try {
 
             $unsaved = "UNSAVED $saerok"
             $chart.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($unsaved)
-            Check (Select-Patient $root 'DEMO-02') 'patientList item DEMO-02 selectable through UIA'
-            Check (-not (Get-ValueText (Find-ById $root 'chartText')).Contains($written)) 'switching to DEMO-02 shows its own chart'
-            [void](Select-Patient $root 'DEMO-01')
+            Check (Select-Patient $root '01058273') 'patientList item 01058273 selectable through UIA'
+            Check (-not (Get-ValueText (Find-ById $root 'chartText')).Contains($written)) 'switching to 01058273 shows its own chart'
+            [void](Select-Patient $root '00731846')
             Check ((Get-ValueText (Find-ById $root 'chartText')) -eq $written) 'switching back shows the saved chart, unsaved edit discarded'
             $commits = @(Read-Events $dataDir | Where-Object { $_.type -eq 'field_commit' })
             Check ($commits.Count -eq 3) "patient loads log no field_commit (got $($commits.Count), expected 3)"
@@ -349,13 +349,13 @@ try {
             $last = Read-LastSave $dataDir
             Check ($null -ne $last -and $last.patient.chartText -eq $written) 'reset does not touch the store'
 
-            Check (Select-Patient $root 'DEMO-10') 'form record DEMO-10 selectable'
+            Check (Select-Patient $root '01204375') 'form record 01204375 selectable'
             Start-Sleep -Milliseconds 800
             [void](Dump-Tree $root (Join-Path $OutDir 'uia-tree-form.txt'))
             Save-Captures $hwnd 'form'
             $layout = Read-FormLayout $dataDir 'csec'
             Check ($null -ne $layout) 'layout-csec.json written'
-            # DEMO-10 is the csec form (FormCatalog order); it has every input kind near the top.
+            # 01204375 is the csec form (FormCatalog order); it has every input kind near the top.
             $t = if ($layout) { Get-FormTargets $layout } else { $null }
             $complete = $t -and $t.Text -and $t.Radio -and $t.Check -and $t.Select -and $t.Cell
             Check $complete 'csec layout has text, radio, check, select and grid targets'
@@ -397,7 +397,7 @@ try {
             }
             $walker = [System.Windows.Automation.TreeWalker]::RawViewWalker
             $panes = @{}
-            foreach ($pair in @(@('chart', '(DEMO-01)'), @('vitals', 'VitalSign'), @('orders', 'Routine Order'))) {
+            foreach ($pair in @(@('chart', '(00731846)'), @('vitals', 'VitalSign'), @('orders', 'Routine Order'))) {
                 $title = Find-Text $root $pair[1]
                 $pane = if ($title) { $walker.GetNextSibling($title) } else { $null }
                 $panes[$pair[0]] = $pane
@@ -424,12 +424,12 @@ try {
                 Test-Leak $root $hwnd @('PROBE CUSTOM', 'TYLENOL') 'after-typing'
             }
 
-            Check (Select-Patient $root 'DEMO-10') 'form record DEMO-10 selectable'
+            Check (Select-Patient $root '01204375') 'form record 01204375 selectable'
             Start-Sleep -Milliseconds 800
             Save-Captures $hwnd 'form'
             $layout = Read-FormLayout $dataDir 'csec'
             Check ($null -ne $layout) 'layout-csec.json written'
-            $formTitle = Find-Text $root '(DEMO-10)'
+            $formTitle = Find-Text $root '(01204375)'
             $canvas = if ($formTitle) { $walker.GetNextSibling($formTitle) } else { $null }
             Check (Test-OpaquePane $canvas) 'form canvas is a pane with no name, stable id, patterns or children'
             $t = if ($layout) { Get-FormTargets $layout } else { $null }

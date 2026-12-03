@@ -73,13 +73,13 @@ public class FormCatalogTests
     [Fact]
     public void PatientFields_ComeFromTheRecordAndTheFormDefaults()
     {
-        var fields = FormCatalog.Get("osfirst").PatientFields("DEMO-15", "예시 환자 15", "정형외과");
+        var fields = FormCatalog.Get("osfirst").PatientFields("00573291", "강태식", "정형외과");
 
-        Assert.Equal("DEMO-15", fields["id"]);
-        Assert.Equal("예시 환자 15", fields["name"]);
+        Assert.Equal("00573291", fields["id"]);
+        Assert.Equal("강태식", fields["name"]);
         Assert.Equal("정형외과", fields["dept"]);
         Assert.Equal("M / 54", fields["sexAge"]);
-        Assert.Equal("", FormCatalog.Get("labor2").PatientFields("DEMO-09", "x", "y")["sexAge"]);
+        Assert.Equal("", FormCatalog.Get("labor2").PatientFields("01187642", "x", "y")["sexAge"]);
     }
 
     [Fact]

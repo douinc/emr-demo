@@ -26,7 +26,7 @@ public sealed class EventLogTests : IDisposable
     [Fact]
     public void Save_WritesSnapshotLine()
     {
-        var patient = EmrStore.SeedFor("DEMO-01");
+        var patient = EmrStore.SeedFor("00731846");
         patient.Orders[0].Name = "알레지온 점안액";
 
         NewLog(elevated: true).Save(patient);
@@ -34,7 +34,7 @@ public sealed class EventLogTests : IDisposable
         var line = Assert.Single(ReadLines());
         Assert.Equal("2026-09-29T03:12:45.123Z", line.GetProperty("ts").GetString());
         Assert.Equal("save", line.GetProperty("type").GetString());
-        Assert.Equal("DEMO-01", line.GetProperty("patientId").GetString());
+        Assert.Equal("00731846", line.GetProperty("patientId").GetString());
         Assert.Equal("custom", line.GetProperty("uiMode").GetString());
         Assert.True(line.GetProperty("elevated").GetBoolean());
         Assert.Equal("알레지온 점안액",
@@ -44,7 +44,7 @@ public sealed class EventLogTests : IDisposable
     [Fact]
     public void FieldCommit_WritesFieldAndValue()
     {
-        NewLog(UiMode.Standard).FieldCommit("DEMO-02", EmrFields.Order(3, nameof(Order.Days)), "7");
+        NewLog(UiMode.Standard).FieldCommit("01058273", EmrFields.Order(3, nameof(Order.Days)), "7");
 
         var line = Assert.Single(ReadLines());
         Assert.Equal("field_commit", line.GetProperty("type").GetString());
@@ -57,9 +57,9 @@ public sealed class EventLogTests : IDisposable
     [Fact]
     public void Lines_AppendInOrderAcrossInstances()
     {
-        NewLog().FieldCommit("DEMO-01", EmrFields.ChartText, "가");
+        NewLog().FieldCommit("00731846", EmrFields.ChartText, "가");
         _now = _now.AddMilliseconds(5);
-        NewLog().FieldCommit("DEMO-01", EmrFields.Vital(0, nameof(VitalSign.Sbp)), "120\n");
+        NewLog().FieldCommit("00731846", EmrFields.Vital(0, nameof(VitalSign.Sbp)), "120\n");
 
         var lines = ReadLines();
         Assert.Equal(2, lines.Count);
@@ -72,7 +72,7 @@ public sealed class EventLogTests : IDisposable
     [Fact]
     public void Line_KeepsKoreanUnescapedAndStartsWithTimestamp()
     {
-        NewLog().FieldCommit("DEMO-01", EmrFields.ChartText, "알레지온 점안액");
+        NewLog().FieldCommit("00731846", EmrFields.ChartText, "알레지온 점안액");
 
         var raw = File.ReadAllText(Path.Combine(_dir, "events.jsonl"));
         Assert.StartsWith("{\"ts\":", raw);
