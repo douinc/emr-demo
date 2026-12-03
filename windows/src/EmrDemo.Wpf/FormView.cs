@@ -39,7 +39,9 @@ sealed class FormView
     /// <summary>(키, 값). 값이 빈 문자열이면 입력이 지워진 것이다.</summary>
     public event Action<string, string>? Committed;
 
-    public FormLayoutResult Show(FormDefinition form, IReadOnlyDictionary<string, string> values)
+    /// <param name="patient">머리글 환자 칸 값(<see cref="FormDefinition.PatientFields"/>).</param>
+    public FormLayoutResult Show(FormDefinition form, IReadOnlyDictionary<string, string> values,
+        IReadOnlyDictionary<string, string> patient)
     {
         if (!_pages.TryGetValue(form.Id, out var page))
         {
@@ -54,6 +56,7 @@ sealed class FormView
         }
 
         _current = page;
+        page.ShowPatient(patient);
         page.Load(values);
         page.Element.ScrollToHome();
         return page.Layout;
@@ -68,6 +71,7 @@ sealed class FormView
         readonly List<Action<IReadOnlyDictionary<string, string>>> _loaders = [];
         readonly List<Action> _pending = [];
         readonly FormCommits _commits = new();
+        readonly List<(TextBlock Text, string Field)> _patientFields = [];
 
         public FormPage(FormDefinition form, Action<string, string> commit)
         {
@@ -99,6 +103,15 @@ sealed class FormView
             }
 
             _commits.EndLoad();
+        }
+
+        /// <summary>머리글 환자 칸(등록번호·이름 등)은 입력이 아니라 글자로 보인다(WinForms판 Label과 같다).</summary>
+        public void ShowPatient(IReadOnlyDictionary<string, string> patient)
+        {
+            foreach (var (text, field) in _patientFields)
+            {
+                text.Text = patient.GetValueOrDefault(field, "");
+            }
         }
 
         public void CommitPending()
@@ -134,6 +147,21 @@ sealed class FormView
                         break;
                     case LayoutKind.DrawArea:
                         AddLabel(item, bordered: true, Brushes.Gray);
+                        break;
+                    case LayoutKind.Heading:
+                        AddCellText(item, item.Bounds.X, item.Bounds.Y, item.Bounds.W, item.Bounds.H, Brushes.Black,
+                            FontWeights.Bold, 18.67, TextAlignment.Center);
+                        break;
+                    case LayoutKind.TableCell when item.Text is not null:
+                        AddCellText(item, item.Bounds.X + 1, item.Bounds.Y + 1, item.Bounds.W - 1, item.Bounds.H - 1,
+                            PaperDrawing.LabelColor(item),
+                            item.Style.HasFlag(CellStyle.Bold) || item.Style.HasFlag(CellStyle.Big) ? FontWeights.Bold : FontWeights.Normal,
+                            item.Style.HasFlag(CellStyle.Big) ? 18.67 : Theme.FontSize,
+                            item.Style.HasFlag(CellStyle.Left) ? TextAlignment.Left : TextAlignment.Center);
+                        break;
+                    case LayoutKind.PatientField:
+                        _patientFields.Add((AddCellText(item, item.Bounds.X, item.Bounds.Y, item.Bounds.W, item.Bounds.H, Brushes.Black,
+                            FontWeights.Normal, Theme.FontSize, TextAlignment.Left), item.Text!));
                         break;
                     case LayoutKind.Button or LayoutKind.GridButton:
                         Place(new Button
@@ -217,6 +245,30 @@ sealed class FormView
                 BorderBrush = bordered ? Brushes.Black : null,
                 BorderThickness = new Thickness(bordered ? 1 : 0),
             }, item);
+        }
+
+        /// <summary>표 라벨 칸·제목·환자 칸의 글자(UIA Text). 칸 바탕·테두리는 <see cref="FormDecorations"/>가 그린다.</summary>
+        TextBlock AddCellText(LayoutItem item, double x, double y, double w, double h, Brush fore, FontWeight weight,
+            double size, TextAlignment align)
+        {
+            var text = new TextBlock
+            {
+                Text = item.Kind == LayoutKind.PatientField ? "" : item.Text ?? "",
+                Foreground = fore,
+                FontWeight = weight,
+                FontSize = size,
+                TextAlignment = align,
+                TextWrapping = TextWrapping.Wrap,
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(2, 0, 2, 0),
+            };
+            var border = new Border { Child = text, Background = Brushes.Transparent };
+            Canvas.SetLeft(border, x);
+            Canvas.SetTop(border, y);
+            border.Width = Math.Max(0, w);
+            border.Height = Math.Max(0, h);
+            _canvas.Children.Add(border);
+            return text;
         }
 
         TextBox NewTextBox(string key, LayoutItem item, bool multiline)
@@ -490,6 +542,21 @@ sealed class FormDecorations : FrameworkElement
                     break;
                 case LayoutKind.SetBox or LayoutKind.SignBox:
                     dc.DrawRectangle(null, line, Inner(r));
+                    break;
+                case LayoutKind.TableCell:
+                    PaperDrawing.Cell(dc, item, r);
+                    break;
+                case LayoutKind.Tab:
+                    PaperDrawing.Tab(dc, item, r);
+                    break;
+                case LayoutKind.Image:
+                    PaperDrawing.Image(dc, item.Text!, r);
+                    break;
+                case LayoutKind.Chart:
+                    PaperDrawing.Chart(dc, (ChartControl)item.Control!, r);
+                    break;
+                case LayoutKind.Legend:
+                    PaperDrawing.Legend(dc, (LegendControl)item.Control!, r);
                     break;
             }
         }

@@ -46,6 +46,9 @@ public enum LayoutKind
     Image,
     Chart,
     Legend,
+
+    /// <summary>탭 줄 장식(<see cref="TabsControl"/>). 탭마다 하나씩 놓고, Text는 탭 이름, OptionIndex는 탭 번호다.</summary>
+    Tab,
 }
 
 /// <summary>종이 서식 표 칸(<see cref="LayoutKind.TableCell"/>)의 모양.</summary>
@@ -63,6 +66,12 @@ public enum CellStyle
 
     /// <summary>상자 머리줄(흰 바탕, 굵게, 왼쪽 정렬).</summary>
     Head = 32,
+
+    /// <summary>필수 항목 라벨(빨간 글자).</summary>
+    Required = 64,
+
+    /// <summary>화면형 서식의 칸(<see cref="FormDefinition.IsScreen"/>): 연한 파란 라벨 칸과 옅은 칸선.</summary>
+    Screen = 128,
 }
 
 /// <summary>
@@ -583,9 +592,9 @@ public static class FormLayout
 
         static int PadOf(TableCell cell) => cell.Has("chart") || cell.Has("timeGrid") ? 1 : CellPadX;
 
-        static CellStyle StyleOf(TableCell cell)
+        CellStyle StyleOf(TableCell cell)
         {
-            var style = CellStyle.None;
+            var style = form.IsScreen ? CellStyle.Screen : CellStyle.None;
             if (cell.Label is not null && !cell.Has("plain") && !cell.Has("head"))
             {
                 style |= CellStyle.Label;
@@ -596,6 +605,7 @@ public static class FormLayout
             if (cell.Has("big")) style |= CellStyle.Big;
             if (cell.Has("noBorder")) style |= CellStyle.NoBorder;
             if (cell.Has("head")) style |= CellStyle.Head | CellStyle.Bold | CellStyle.Left;
+            if (cell.Has("required")) style |= CellStyle.Required;
             return style;
         }
 
@@ -716,10 +726,28 @@ public static class FormLayout
                 case LabelControl { W: { } fixedW } label:
                     flow.Put(Single(new LayoutItem(LayoutKind.Label, new LayoutRect(0, 0, fixedW, ControlHeight), Text: label.Text)));
                     break;
+                case TabsControl tabs:
+                    flow.PutBlock(Tabs(tabs, flow.Width), 0);
+                    break;
+                case SelectControl select when Leaf(select) is var combo && combo.Bounds.W > flow.Width:
+                    // 칸보다 넓은 드롭다운은 칸 폭으로 줄인다(웹 td select의 max-width:100%)
+                    flow.Put(Single(combo with { Bounds = combo.Bounds with { W = flow.Width } }));
+                    break;
                 default:
                     flow.Put(Single(Leaf(control)));
                     break;
             }
+        }
+
+        /// <summary>탭 줄: 폭 전체를 탭 수로 똑같이 나눈다(웹 .pf-tabs의 flex:1). 탭 사이는 2px 띄운다.</summary>
+        static Placed Tabs(TabsControl tabs, int width)
+        {
+            const int gap = 2, height = 22;
+            var count = Math.Max(1, tabs.Items.Count);
+            var w = Math.Max(20, (width - gap * (count - 1)) / count);
+            var items = tabs.Items.Select((text, i) => new LayoutItem(LayoutKind.Tab,
+                new LayoutRect(i * (w + gap), 0, w, height), Text: text, OptionIndex: i, Control: tabs)).ToList();
+            return new Placed(items, count * w + gap * (count - 1), height);
         }
 
         /// <summary>선택지와 인라인 입력처럼 떨어지면 안 되는 요소를 가로로 붙인 덩어리.</summary>

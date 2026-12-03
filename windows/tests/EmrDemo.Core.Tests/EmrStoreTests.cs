@@ -23,11 +23,11 @@ public sealed class EmrStoreTests : IDisposable
 
         Assert.True(File.Exists(Path.Combine(_dir, "store.json")));
         Assert.Equal(8 + Forms.FormCatalog.All.Count, patients.Count);
-        Assert.Equal("DEMO-01", patients[0].Id);
-        Assert.Equal("예시 환자 01", patients[0].Name);
+        Assert.Equal("00731846", patients[0].Id);
+        Assert.Equal("문지현", patients[0].Name);
         Assert.Equal("안과", patients[0].Department);
         Assert.StartsWith("C.C: 가려움", patients[0].ChartText);
-        Assert.Equal("DEMO-08", patients[7].Id);
+        Assert.Equal("00138529", patients[7].Id);
     }
 
     [Fact]
@@ -44,18 +44,18 @@ public sealed class EmrStoreTests : IDisposable
     public void Save_PersistsAcrossStoreInstances()
     {
         var store = new EmrStore(_dir);
-        var patient = store.Get("DEMO-02");
+        var patient = store.Get("01058273");
         patient.ChartText = "새록 요약: 식후 복통";
         patient.Orders[0].Name = "알레지온 점안액";
         patient.Vitals[1].Sbp = "120";
 
         store.Save(patient);
-        var reloaded = new EmrStore(_dir).Get("DEMO-02");
+        var reloaded = new EmrStore(_dir).Get("01058273");
 
         Assert.Equal("새록 요약: 식후 복통", reloaded.ChartText);
         Assert.Equal("알레지온 점안액", reloaded.Orders[0].Name);
         Assert.Equal("120", reloaded.Vitals[1].Sbp);
-        Assert.StartsWith("C.C: 가려움", new EmrStore(_dir).Get("DEMO-01").ChartText);
+        Assert.StartsWith("C.C: 가려움", new EmrStore(_dir).Get("00731846").ChartText);
     }
 
     [Fact]
@@ -63,27 +63,27 @@ public sealed class EmrStoreTests : IDisposable
     {
         var store = new EmrStore(_dir);
 
-        store.Get("DEMO-01").ChartText = "저장하지 않은 편집";
+        store.Get("00731846").ChartText = "저장하지 않은 편집";
 
-        Assert.StartsWith("C.C: 가려움", store.Get("DEMO-01").ChartText);
+        Assert.StartsWith("C.C: 가려움", store.Get("00731846").ChartText);
     }
 
     [Fact]
     public void Get_UnknownId_Throws()
     {
-        Assert.Throws<KeyNotFoundException>(() => new EmrStore(_dir).Get("DEMO-99"));
+        Assert.Throws<KeyNotFoundException>(() => new EmrStore(_dir).Get("99999999"));
     }
 
     [Fact]
     public void Load_PadsMissingRowsFromHandEditedStore()
     {
         var store = new EmrStore(_dir);
-        var patient = store.Get("DEMO-01");
+        var patient = store.Get("00731846");
         patient.Orders.RemoveRange(1, patient.Orders.Count - 1);
         patient.Vitals.Clear();
         store.Save(patient);
 
-        var reloaded = new EmrStore(_dir).Get("DEMO-01");
+        var reloaded = new EmrStore(_dir).Get("00731846");
 
         Assert.Equal(Patient.OrderRowCount, reloaded.Orders.Count);
         Assert.Equal(Patient.VitalRowCount, reloaded.Vitals.Count);
@@ -93,11 +93,11 @@ public sealed class EmrStoreTests : IDisposable
     public void SeedFor_ReturnsOriginalEvenAfterSave()
     {
         var store = new EmrStore(_dir);
-        var patient = store.Get("DEMO-03");
+        var patient = store.Get("00214907");
         patient.ChartText = "변경";
         store.Save(patient);
 
-        Assert.Equal("S", EmrStore.SeedFor("DEMO-03").ChartText.Split('\n')[0]);
+        Assert.Equal("S", EmrStore.SeedFor("00214907").ChartText.Split('\n')[0]);
     }
 
     void WriteStore(string json)
@@ -126,9 +126,9 @@ public sealed class EmrStoreTests : IDisposable
     [Fact]
     public void Load_NullListsAndEntries_AreTreatedAsEmpty()
     {
-        WriteStore("""[{"id":"DEMO-01","vitals":null,"orders":[null],"diagnoses":null}]""");
+        WriteStore("""[{"id":"00731846","vitals":null,"orders":[null],"diagnoses":null}]""");
 
-        var patient = new EmrStore(_dir).LoadAll().Single(p => p.Id == "DEMO-01");
+        var patient = new EmrStore(_dir).LoadAll().Single(p => p.Id == "00731846");
 
         Assert.Equal(Patient.VitalRowCount, patient.Vitals.Count);
         Assert.Equal(Patient.OrderRowCount, patient.Orders.Count);
@@ -143,7 +143,7 @@ public sealed class EmrStoreTests : IDisposable
         store.LoadAll();
         var before = File.ReadAllText(Path.Combine(_dir, "store.json"));
 
-        Assert.Throws<KeyNotFoundException>(() => store.Save(new Patient { Id = "DEMO-99" }));
+        Assert.Throws<KeyNotFoundException>(() => store.Save(new Patient { Id = "99999999" }));
         Assert.Equal(before, File.ReadAllText(Path.Combine(_dir, "store.json")));
     }
 }

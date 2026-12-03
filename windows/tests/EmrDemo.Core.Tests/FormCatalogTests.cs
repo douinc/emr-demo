@@ -5,14 +5,17 @@ namespace EmrDemo.Core.Tests;
 public class FormCatalogTests
 {
     [Fact]
-    public void Load_ReturnsObFormsThenSurgeryFormsInOrder()
+    public void Load_ReturnsObFormsThenSurgeryFormsThenEmergencyFormsInOrder()
     {
         var forms = FormCatalog.All;
 
         Assert.Equal(["labor2", "csec", "sono1st", "sono23", "fetalecho", "neurosono",
-                      "osfirst", "preanes", "anesrec", "pacu"], forms.Select(f => f.Id));
+                      "osfirst", "preanes", "anesrec", "pacu",
+                      "ernursing", "erinitial", "dcsummary", "erreferral"], forms.Select(f => f.Id));
         Assert.All(forms.Take(6), f => Assert.Equal("산부인과", f.Department));
-        Assert.Equal(["정형외과", "마취통증의학과", "마취통증의학과", "마취통증의학과"], forms.Skip(6).Select(f => f.Department));
+        Assert.Equal(["정형외과", "마취통증의학과", "마취통증의학과", "마취통증의학과"], forms.Skip(6).Take(4).Select(f => f.Department));
+        Assert.Equal(["응급의학과", "응급의학과", "정형외과", "응급의학과"], forms.Skip(10).Select(f => f.Department));
+        Assert.Equal("응급실간호정보지", FormCatalog.Get("ernursing").Title);
         Assert.Equal("Labor record Ⅱ-OB", FormCatalog.Get("labor2").Title);
         Assert.Equal("마취기록지", FormCatalog.Get("anesrec").Title);
     }
@@ -35,25 +38,48 @@ public class FormCatalogTests
     }
 
     [Fact]
+    public void EmergencyForms_MixTablesGridsAndDecorativeTabs()
+    {
+        var nursing = FormCatalog.Get("ernursing");
+        var cells = nursing.Blocks.OfType<TableBlock>().SelectMany(t => t.Rows).SelectMany(r => r).ToList();
+
+        Assert.True(nursing.IsScreen);
+        Assert.False(FormCatalog.Get("dcsummary").IsScreen);
+        Assert.Contains(cells, c => c.Label == "환자번호" && c.Has("required"));
+        // 탭 줄은 장식이라 입력이 아니다
+        var tabs = nursing.Blocks.OfType<LineBlock>().SelectMany(l => l.Items).OfType<TabsControl>().First();
+        Assert.Equal(5, tabs.Items.Count);
+        Assert.Equal(0, tabs.Active);
+        Assert.DoesNotContain(nursing.Inputs(), i => i.Control is TabsControl);
+        // 종이·화면형 서식 안의 행 추가 표(Allergy)
+        var allergy = nursing.Blocks.OfType<GridBlock>().Single();
+        Assert.Equal("Allergy", allergy.Title);
+        Assert.Contains(nursing.Inputs(), i => i.Key == GridBlock.CellKey(allergy.Key, 1, 2));
+        Assert.Contains(nursing.Inputs(), i => i.Control is SelectControl { Options: [.., "99 : 미상"] });
+        Assert.Equal(2, FormCatalog.Get("erinitial").Blocks.OfType<GridBlock>().Count());
+    }
+
+    [Fact]
     public void SurgeryForms_KeepNoExampleValues()
     {
         using var stream = typeof(FormCatalog).Assembly.GetManifestResourceStream("EmrDemo.Core.Seed.forms.json")!;
         var json = new StreamReader(stream).ReadToEnd();
 
         Assert.DoesNotContain("Medial meniscus tear", json);
+        Assert.DoesNotContain("Fracture of lower end of radius", json);
         Assert.DoesNotContain("\"val\"", json);
     }
 
     [Fact]
     public void PatientFields_ComeFromTheRecordAndTheFormDefaults()
     {
-        var fields = FormCatalog.Get("osfirst").PatientFields("DEMO-15", "예시 환자 15", "정형외과");
+        var fields = FormCatalog.Get("osfirst").PatientFields("00573291", "강태식", "정형외과");
 
-        Assert.Equal("DEMO-15", fields["id"]);
-        Assert.Equal("예시 환자 15", fields["name"]);
+        Assert.Equal("00573291", fields["id"]);
+        Assert.Equal("강태식", fields["name"]);
         Assert.Equal("정형외과", fields["dept"]);
         Assert.Equal("M / 54", fields["sexAge"]);
-        Assert.Equal("", FormCatalog.Get("labor2").PatientFields("DEMO-09", "x", "y")["sexAge"]);
+        Assert.Equal("", FormCatalog.Get("labor2").PatientFields("01187642", "x", "y")["sexAge"]);
     }
 
     [Fact]

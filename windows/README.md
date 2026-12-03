@@ -4,7 +4,8 @@
 시험하기 위한 **가짜 EMR 벤더 프로그램**이다. 화면은 저장소 루트 `index.html`의 처방관리
 화면을 축약 재현한다. 설계: [`docs/specs/2026-09-29-windows-emr-target-design.md`](../docs/specs/2026-09-29-windows-emr-target-design.md)
 
-환자·진료기록은 모두 이 앱용으로 새로 쓴 **합성 데이터**다(`src/EmrDemo.Core/Seed/records.json`).
+환자·진료기록은 모두 이 앱용으로 새로 쓴 **합성 데이터**다(`src/EmrDemo.Core/Seed/records.json`, 명단은 `src/EmrDemo.Core/Roster.cs`).
+환자 이름과 8자리 등록번호도 지어낸 값이다.
 
 이 앱으로 확인되는 것은 에이전트 쪽 파이프라인이다. 실제 벤더 프로그램의 UIA 노출 여부나
 보안 솔루션 간섭은 실제 프로그램이 깔린 PC에서 따로 확인해야 한다.
@@ -43,18 +44,62 @@ dotnet publish src/EmrDemo.App -c Release -r win-x64 --self-contained false -o o
 표준 모드 AutomationId: `chartText` `medicalMemo` `patientMemo` `vitalGrid` `orderGrid`
 `diagnosisGrid` `patientList` `saveButton` `refreshButton` `resetButton`
 
+## 화면 구성과 환자 번호
+
+화면은 실제 병원 EMR처럼 조밀하게 채운다: 메뉴(하위 항목 포함), 아이콘 도구 모음, 환자 정보 띠(인적 사항·내원 정보·주의정보),
+열린 화면 탭, 환자 목록(조회 조건·구분 탭·열), 기록지 목록, 기록 작성 도구 줄, 검사결과·수진이력·복용약·예약·알림 패널.
+
+- 이 둘레는 **직접 그린 장식**이다(`src/EmrDemo.App/Chrome.cs`). UIA에는 패널마다 이름 없는 Pane 하나로만 보이고 글자·표는 보이지 않는다.
+  그래서 UIA 트리 크기와 자동화 계약은 전과 같다. 누를 수 있는 것처럼 보이는 메뉴 항목·도구 모음은 상태 표시줄에 안내만 띄운다.
+- 환자 정보 띠에서 **`환자 번호` 라벨과 그 값만 진짜 `Label`(UIA Text)** 이다. 자동화가 "환자 번호 라벨 옆의 Text"로 지금 환자를 읽는다.
+- 둘레의 값(생년월일·보험·주치의·검사결과·수진이력·복용약 등)은 등록번호에서 만드는 합성 값이다(`Roster.Profile`, `ClinicalBackdrop`).
+  저장하지 않고, 같은 등록번호는 언제나 같은 값을 보인다. 날짜는 실행한 날 기준이다. 오늘 내원분의 검사·처방은 만들지 않는다.
+- 환자 번호는 8자리 숫자(예: `00824917`), 이름은 지어낸 한글 이름이다. 창 제목은 `[접속정보 : 한지훈] 처방관리 Ver. 2.0.0.122 : [ <이름> <환자 번호> ]`,
+  환자 목록 항목의 UIA 이름은 `<환자 번호>  <이름>  <진료과>`(번호 뒤 공백 두 칸)다.
+- 전 버전의 번호(`DEMO-01`…)로 저장된 `store.json`은 읽을 때 같은 순번의 새 번호·이름으로 옮긴다(편집 내용 유지).
+- 차트 환자 8명은 그날 상병·활력징후 한 줄·처방을 시드로 갖는다. 서식 환자는 처방이 비어 있다.
+
+| 순번 | 환자 번호 | 기록 |
+|---|---|---|
+| 1~8 | `00731846` `01058273` `00214907` `01362584` `00492615` `00907432` `01275360` `00138529` | 차트 기록(안과·소화기내과·내과·이비인후과·정형외과 등) |
+| 9~14 | `01187642` `01204375` `01319058` `01092467` `01246813` `01403926` | 산과 서식 |
+| 15~18 | `00573291` `00618450` `00846127` `00359784` | 정형외과·마취 종이 서식 |
+| 19~22 | `00427093` `00824917` `00265138` `00190652` | 응급의학과 서식(20번 `00824917` = 응급실 초진기록) |
+
+### 창 없이 화면 그림 남기기
+
+```powershell
+dotnet src\EmrDemo.App\bin\Release\net10.0-windows\EmrDemo.dll --render=C:\tmp\emr.png --patient=00824917 --size=1920x1009
+```
+
+`--render=<png>`를 주면 창을 띄우지 않고 그 환자 화면을 그림 파일로 남기고 끝낸다(`--patient` 없으면 첫 환자, `--size`는 창 안쪽 크기,
+기본 1540x960). 화면 배율과 상관없이 100% 크기로 그린다. 문서용 화면과 모양 확인에 쓴다. 오류는 창 대신 `<png>.error.txt`에 남긴다.
+
 ## 구조화 서식지
 
-환자 목록의 `DEMO-09`~`DEMO-14`는 산과 서식 기록이다(Labor record Ⅱ, 수술기록 C/sec, 산전초음파 1st·
-2nd&3rd, Fetal echocardiography, Fetal Neurosonography). `DEMO-15`~`DEMO-18`은 정형외과·마취 종이 서식
-기록이다(초진기록지, 마취전 환자평가, 마취기록지, 회복실 기록지). 고르면 차트 칸 자리에 서식이 뜨고 중간 열이 숨는다.
-서식 정의는 루트의 `ob-forms*.js`·`paper-forms.js`·`surgery-forms-data.js`에서 `node windows/tools/export-ob-forms.mjs`로 만든
+환자 목록의 9~14번은 산과 서식 기록이다(Labor record Ⅱ, 수술기록 C/sec, 산전초음파 1st·
+2nd&3rd, Fetal echocardiography, Fetal Neurosonography). 15~18번은 정형외과·마취 종이 서식
+기록이다(초진기록지, 마취전 환자평가, 마취기록지, 회복실 기록지). 19~22번은 응급의학과 서식 기록이다(응급실간호정보지,
+응급실 초진기록, 퇴원요약지, 응급환자진료의뢰서). 환자 번호는 위 표를 본다. 고르면 차트 칸 자리에 서식이 뜨고 중간 열이 숨는다.
+서식 정의는 루트의 `ob-forms*.js`·`paper-forms.js`·`surgery-forms-data.js`·`er-forms-data.js`에서 `node windows/tools/export-ob-forms.mjs`로 만든
 `src/EmrDemo.Core/Seed/forms.json`이다. 구조만 가져오고 예시 값은 버려 **모든 서식이 빈 상태로 시작**한다.
 
 종이 서식은 칸을 병합한 표(`table`)로 짠다. 라벨 칸·입력 칸 테두리, Mallampati 그림, 병원 로고(비식별화한
 "예시병원" 자리표시), 마취기록지 활력징후 그래프 격자는 두 모드 모두 직접 그린 장식이다(그래프는 빈 격자만 보이고
 입력은 받지 않는다). standard 모드에서 라벨 칸 글자와 머리글 환자 칸(등록번호·이름·성별/나이·진료과)은 `Label`이라
-UIA Text로 읽힌다. 환자 칸은 입력이 아니어서 저장 값이 없고, 성별·나이는 서식 정의의 예시 값(`patient`)이다.
+UIA Text로 읽힌다. 환자 칸은 입력이 아니어서 저장 값이 없고, 성별·나이는 서식 정의의 예시 값(`patient`)이다. 명단(`Roster`)의
+성별·나이는 이 값과 같게 맞춰 둔다(환자 정보 띠와 서식 머리글이 같은 값을 보인다).
+
+응급의학과 서식도 같은 표(`table`)로 짜고 몇 가지를 더 쓴다.
+
+- 화면형 서식(`look: "screen"`, 응급실간호정보지·응급실 초진기록): 처방 화면처럼 라벨 칸이 연한 파란색이다.
+- 필수 항목 라벨(칸 클래스 `req`): 빨간 글자.
+- 탭 줄(`tabs`): 모양만 그린 장식이다. 첫 탭이 열린 탭이고 다른 탭은 열리지 않는다(내용도 없다). UIA에 보이지 않는다.
+- 종이 서식 안의 행 추가 표(`grid` 블록): 산과 서식의 표와 같다(`DataGridView`, 키 `<서식id>.b<블록>`).
+- 칸보다 넓은 드롭다운은 칸 폭으로 줄인다.
+
+WPF판도 표 라벨 칸·큰 제목·머리글 환자 칸을 `TextBlock`(UIA Text)으로 놓고, 칸 바탕·테두리·탭 줄·로고·Mallampati 그림·그래프 격자를
+장식으로 그린다(전에는 WPF판 종이 서식에 라벨 칸 글자와 환자 칸이 보이지 않았다).
 
 | 스키마 | standard | custom | 저장 값 |
 |---|---|---|---|
@@ -99,8 +144,8 @@ UIA Text로 읽힌다. 환자 칸은 입력이 아니어서 저장 값이 없고
 에이전트가 넣으려던 값과 비교해 정확도를 채점하고, 시각으로 레이턴시를 잰다.
 
 ```json
-{"ts":"2026-09-29T03:12:45.123Z","uiMode":"custom","elevated":false,"type":"save","patientId":"DEMO-01","patient":{...}}
-{"ts":"2026-09-29T03:12:44.870Z","uiMode":"standard","elevated":false,"type":"field_commit","patientId":"DEMO-01","field":"orders[0].name","value":"..."}
+{"ts":"2026-09-29T03:12:45.123Z","uiMode":"custom","elevated":false,"type":"save","patientId":"00731846","patient":{...}}
+{"ts":"2026-09-29T03:12:44.870Z","uiMode":"standard","elevated":false,"type":"field_commit","patientId":"00731846","field":"orders[0].name","value":"..."}
 ```
 
 - `field`: `chartText` `medicalMemo` `patientMemo` `vitals[i].<date|time|sbp|dbp|pulse|temp>`
@@ -201,7 +246,7 @@ powershell -File probe\Probe-Uia.ps1 -ProcessName <프로세스 이름>
 
 검사 내용 — standard: AutomationId 도달, `chartText` ValuePattern 읽기, UIA로 쓴 차트 텍스트와
 처방 셀이 저장 스냅샷·`field_commit`에 한 번씩 들어가는지, 환자 전환 시 저장 안 한 편집이 버려지고
-불러오기가 `field_commit`을 남기지 않는지, `초기화`가 화면만 되돌리는지, 서식(`DEMO-10`)에서 UIA
+불러오기가 `field_commit`을 남기지 않는지, `초기화`가 화면만 되돌리는지, 서식(10번 환자 `01204375`)에서 UIA
 ValuePattern·SelectionItem·Toggle·ExpandCollapse·GridPattern으로 넣은 값이 저장·기록되는지.
 custom: 세 AutomationId가 없고 세 영역이 이름·패턴·자식 없는 Pane(AutomationId는 숫자뿐)인지, UIA 트리와 자식 창
 `WM_GETTEXT` 어디에서도 차트 텍스트가 읽히지 않는지, 키보드로 입력한 차트 텍스트·처방 셀이

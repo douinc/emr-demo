@@ -1,6 +1,6 @@
 // Converts the web demo's form schemas into the blank form definitions the Windows app reads
 // (src/EmrDemo.Core/Seed/forms.json): the OB forms (ob-forms.js + ob-forms-data.js) and the
-// paper-style surgery forms (paper-forms.js + surgery-forms-data.js) at the repo root.
+// paper-style surgery and emergency forms (paper-forms.js + surgery-forms-data.js + er-forms-data.js) at the repo root.
 // Every input gets a stable key; all example values are dropped so each form starts empty.
 // Usage: node windows/tools/export-ob-forms.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -11,7 +11,7 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const context = { document: {} };
 context.window = context;
 vm.createContext(context);
-for (const file of ['ob-forms.js', 'ob-forms-data.js', 'paper-forms.js', 'surgery-forms-data.js']) {
+for (const file of ['ob-forms.js', 'ob-forms-data.js', 'paper-forms.js', 'surgery-forms-data.js', 'er-forms-data.js']) {
   vm.runInContext(readFileSync(root + file, 'utf8'), context, { filename: file });
 }
 
@@ -53,6 +53,7 @@ function control(spec, key) {
       { c: 'check', key: `${key}.0`, options: [`Class ${spec.n}`] }] };
     case 'vlegend': return { c: 'legend', h: spec.h, min: spec.min, max: spec.max };
     case 'vchart': return { c: 'chart', columns: spec.cols, h: spec.h, min: spec.min, max: spec.max };
+    case 'tabs': return { c: 'tabs', items: spec.items, active: spec.active || 0 };
     case 'ln': case 'vb': case 'hb': {
       const items = spec.items.map((item, i) => control(item, `${key}.${i}`));
       const cls = (spec.cls || '').split(' ').filter(Boolean);
@@ -71,7 +72,15 @@ function control(spec, key) {
 const CELL_STYLES = {
   l: 'left', b: 'bold', plain: 'plain', nb: 'noBorder', 'pf-big': 'big', bh: 'head', c: 'center',
   spread: 'spread', k5: 'grid5', fill: 'fill', tg: 'timeGrid', top: 'top', dl: 'compact', ch: 'chart', bb: null,
+  req: 'required',
 };
+
+/* 행을 더하는 입력 표(산과 서식과 종이 서식이 함께 씀) */
+function grid(block, key) {
+  return { type: 'grid', key, title: block.title || '', buttons: block.btns || ['추가', '삭제'],
+    columns: block.cols.map((c) => ({ header: c.h, w: c.w })),
+    rows: Math.max(block.rows || 0, (block.data || []).length), ...(block.peach && { peach: true }) };
+}
 
 /* 폭이 null 인 열은 웹처럼 서식 폭에서 나머지를 똑같이 나눠 갖는다 */
 function columnWidths(cols, width) {
@@ -97,6 +106,7 @@ function convertPaperForm(form) {
       case 'title': return { type: 'heading', text: block.text };
       case 'gap': return { type: 'gap', h: block.h || 6 };
       case 'line': return { type: 'line', items: block.items.map((item, i) => control(item, `${key}.${i}`)) };
+      case 'grid': return grid(block, key);
       case 'table':
         return {
           type: 'table', columns: columnWidths(block.cols, width),
@@ -119,7 +129,7 @@ function convertPaperForm(form) {
   return {
     id: form.id, title: form.title, department: form.dept, summary: form.summary,
     labelWidth: 150, writtenOnKey: `${form.id}.writtenOn`, blocks,
-    ...(form.patient && { patient: form.patient }),
+    ...(form.patient && { patient: form.patient }), ...(form.look && { look: form.look }),
   };
 }
 
@@ -137,11 +147,7 @@ function convertForm(form) {
           out.push({ type: 'row', label: block.label || '', indent: block.indent || 0,
             items: block.items.map((item, i) => control(item, `${key}.${i}`)) });
           break;
-        case 'grid':
-          out.push({ type: 'grid', key, title: block.title || '', buttons: block.btns || ['추가', '삭제'],
-            columns: block.cols.map((c) => ({ header: c.h, w: c.w })),
-            rows: Math.max(block.rows || 0, (block.data || []).length), ...(block.peach && { peach: true }) });
-          break;
+        case 'grid': out.push(grid(block, key)); break;
         case 'set': out.push({ type: 'set', text: block.label, blocks: convert(block.rows) }); break;
         case 'signstart': out.push({ type: 'sign', blocks: [] }); break;
         case 'signend': break;
@@ -160,7 +166,8 @@ function convertForm(form) {
   };
 }
 
-const forms = [...context.OB_FORMS.map(convertForm), ...context.SURGERY_FORMS.map(convertPaperForm)];
+const forms = [...context.OB_FORMS.map(convertForm), ...context.SURGERY_FORMS.map(convertPaperForm),
+  ...context.ER_FORMS.map(convertPaperForm)];
 const target = root + 'windows/src/EmrDemo.Core/Seed/forms.json';
 writeFileSync(target, JSON.stringify(forms, null, 1) + '\n');
 console.log(`wrote ${forms.length} forms to ${target}`);

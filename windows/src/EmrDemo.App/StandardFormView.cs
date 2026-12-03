@@ -31,6 +31,11 @@ static class FormMetrics
     public static readonly Color ReadOnly = ColorTranslator.FromHtml("#f1f2f4");
     public static readonly Color PaperLabel = ColorTranslator.FromHtml("#f5f5f3");
     public static readonly Color PaperLine = ColorTranslator.FromHtml("#6b6b6b");
+    public static readonly Color ScreenLabel = ColorTranslator.FromHtml("#e8eef7");
+    public static readonly Color ScreenLine = ColorTranslator.FromHtml("#c3ccd9");
+    public static readonly Color RequiredText = ColorTranslator.FromHtml("#d0021b");
+    public static readonly Color TabFace = ColorTranslator.FromHtml("#eceef2");
+    public static readonly Color TabLine = ColorTranslator.FromHtml("#9aa6b8");
 
     public static int Measure(string text) =>
         text.Length == 0 ? 0 : TextRenderer.MeasureText(text, Theme.Font, Size.Empty, TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix).Width;
@@ -246,7 +251,7 @@ sealed class StandardFormView : IFormView
             {
                 Text = item.Text,
                 Font = item.Style.HasFlag(CellStyle.Big) ? Theme.Heading : item.Style.HasFlag(CellStyle.Bold) ? Theme.Bold : Theme.Font,
-                ForeColor = Color.Black,
+                ForeColor = PaperDrawing.LabelColor(item),
                 BackColor = Color.Transparent,
                 TextAlign = item.Style.HasFlag(CellStyle.Left) ? ContentAlignment.MiddleLeft : ContentAlignment.MiddleCenter,
                 Padding = new Padding(2, 0, 2, 0),
@@ -584,6 +589,9 @@ static class FormDecorations
                     break;
                 case LayoutKind.Legend:
                     PaperDrawing.Legend(g, (LegendControl)item.Control!, r);
+                    break;
+                case LayoutKind.Tab:
+                    PaperDrawing.Tab(g, item, r);
                     break;
             }
         }

@@ -23,15 +23,15 @@ public sealed class FormRecordTests : IDisposable
         Assert.Equal(8 + FormCatalog.All.Count, patients.Count);
         var formPatients = patients.Where(p => p.FormId is not null).ToList();
         Assert.Equal(FormCatalog.All.Select(f => f.Id), formPatients.Select(p => p.FormId));
-        Assert.Equal("DEMO-09", formPatients[0].Id);
-        Assert.Equal("예시 환자 09", formPatients[0].Name);
+        Assert.Equal("01187642", formPatients[0].Id);
+        Assert.Equal("김나연", formPatients[0].Name);
         Assert.All(formPatients, p =>
         {
             Assert.Equal(FormCatalog.Get(p.FormId!).Department, p.Department);
             Assert.Equal("", p.ChartText);
             Assert.Empty(p.FormValues);
         });
-        Assert.Equal("DEMO-15", formPatients.Single(p => p.FormId == "osfirst").Id);
+        Assert.Equal("00573291", formPatients.Single(p => p.FormId == "osfirst").Id);
         Assert.All(patients.Take(8), p => Assert.Null(p.FormId));
     }
 
@@ -39,22 +39,22 @@ public sealed class FormRecordTests : IDisposable
     public void FormValues_PersistAcrossStoreInstances()
     {
         var store = new EmrStore(_dir);
-        var patient = store.Get("DEMO-11");
+        var patient = store.Get("01319058");
         patient.FormValues["sono1st.writtenOn"] = "2026-09-29";
         patient.FormValues["sono1st.b3.0"] = "Good Quality";
 
         store.Save(patient);
 
-        Assert.Equal("Good Quality", new EmrStore(_dir).Get("DEMO-11").FormValues["sono1st.b3.0"]);
+        Assert.Equal("Good Quality", new EmrStore(_dir).Get("01319058").FormValues["sono1st.b3.0"]);
     }
 
     [Fact]
     public void Load_NullFormValues_AreTreatedAsEmpty()
     {
         Directory.CreateDirectory(_dir);
-        File.WriteAllText(Path.Combine(_dir, "store.json"), """[{"id":"DEMO-09","formId":"labor2","formValues":null}]""");
+        File.WriteAllText(Path.Combine(_dir, "store.json"), """[{"id":"01187642","formId":"labor2","formValues":null}]""");
 
-        Assert.Empty(new EmrStore(_dir).LoadAll().Single(p => p.Id == "DEMO-09").FormValues);
+        Assert.Empty(new EmrStore(_dir).LoadAll().Single(p => p.Id == "01187642").FormValues);
     }
 
     [Fact]
@@ -91,7 +91,7 @@ public sealed class FormRecordTests : IDisposable
     public void Load_UnknownFormId_Throws()
     {
         Directory.CreateDirectory(_dir);
-        File.WriteAllText(Path.Combine(_dir, "store.json"), """[{"id":"DEMO-09","formId":"../x"}]""");
+        File.WriteAllText(Path.Combine(_dir, "store.json"), """[{"id":"01187642","formId":"../x"}]""");
 
         Assert.Throws<InvalidDataException>(() => new EmrStore(_dir).LoadAll());
     }
@@ -108,7 +108,7 @@ public sealed class FormRecordTests : IDisposable
 
         Assert.Equal(8 + FormCatalog.All.Count, patients.Count);
         Assert.Equal("보존", patients[0].ChartText);
-        Assert.Equal("DEMO-18", patients[^1].Id);
+        Assert.Equal(Roster.At(8 + FormCatalog.All.Count - 1).Id, patients[^1].Id);
     }
 
     [Fact]

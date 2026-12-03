@@ -80,3 +80,25 @@
 .pf-vb{flex:1;gap:1px;}
 .pf-method .pf-ln{min-height:17px;}
 .fm.pf .pf-method input[type=text]{height:15px;font-size:10px;}
+
+/* 필수 항목 라벨(빨간 글자) */
+.pf-tbl td.req{color:#d0021b;}
+
+/* 탭 줄 : 열린 탭만 흰 바탕, 나머지는 회색(데모에서는 열리지 않음) */
+.pf-tabs{display:flex;gap:2px;width:100%;border-bottom:1px solid #9aa6b8;margin:0 0 4px;}
+.pf-tab{flex:1;text-align:center;padding:3px 6px;border:1px solid #b8c1cf;border-bottom:none;
+  background:#eceef2;color:#666;border-radius:3px 3px 0 0;white-space:nowrap;}
+.pf-tab.on{background:#fff;color:#c0141e;font-weight:bold;border-color:#9aa6b8;}
+
+/* 화면형 서식(look: 'screen') : 처방 화면처럼 연한 파란 라벨 칸과 흰 입력칸 */
+.fm.pf.scr .pf-tbl td{border-color:#c3ccd9;}
+.fm.pf.scr .pf-tbl td.lb{background:#e8eef7;}
+.fm.pf.scr .pf-tbl td.plain{background:#fff;}
+.fm.pf.scr input[type=text],.fm.pf.scr input[type=date],.fm.pf.scr textarea,.fm.pf.scr select{
+  background:#fff;border:1px solid #b9c3d1;}
+.fm.pf.scr input[type=text][readonly]{background:#eceef2;}
+
+.fm.pf .fm-grid{margin:0 0 6px;}
+.fm.pf .fm-grid td input[type=text]{border:none;background:transparent;}
+.fm.pf .fm-grid td input[type=text]:focus{background:#fffbe6;}
+.pf-tbl td select{max-width:100%;}

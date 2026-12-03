@@ -347,7 +347,7 @@
     container.appendChild(fm);
   }
 
-  global.OBForms = { render: render, renderCtrl: renderCtrl,
+  global.OBForms = { render: render, renderCtrl: renderCtrl, renderGrid: renderGrid,
     bound: function (spec) { return bound.get(spec); },
     bind: function (spec, node) { bound.set(spec, node); } };
   global.OBFormDSL = { S: S, t: t, d: d, ta: ta, r: r, k: k, sel: sel, btn: btn, lbl: lbl, br: br,

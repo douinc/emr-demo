@@ -14892,5 +14892,4394 @@
    "sex": "M",
    "age": "54"
   }
+ },
+ {
+  "id": "ernursing",
+  "title": "응급실간호정보지",
+  "department": "응급의학과",
+  "summary": "응급실 간호정보 (표준응급진료정보 · 사고상세 · 응급진료결과)",
+  "labelWidth": 150,
+  "writtenOnKey": "ernursing.writtenOn",
+  "blocks": [
+   {
+    "type": "line",
+    "items": [
+     {
+      "c": "tabs",
+      "items": [
+       "1. 표준응급진료정보",
+       "2. 응급실내역",
+       "3. 입원내역",
+       "4. 응급환자 전문의 진료내역",
+       "NEDIS 전송 및 오류내역"
+      ],
+      "active": 0
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     84,
+     230,
+     76,
+     160,
+     70,
+     220
+    ],
+    "rows": [
+     [
+      {
+       "label": "환자번호",
+       "style": [
+        "required"
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "patient",
+         "field": "id"
+        },
+        {
+         "c": "patient",
+         "field": "name"
+        },
+        {
+         "c": "patient",
+         "field": "sexAge"
+        }
+       ]
+      },
+      {
+       "label": "연락처"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b1.r0c3.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "방문 구분"
+      },
+      {
+       "items": [
+        {
+         "c": "check",
+         "key": "ernursing.b1.r0c5.0",
+         "options": [
+          "금일재방문",
+          "VIP"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "내원일시",
+       "style": [
+        "required"
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "date",
+         "key": "ernursing.b1.r1c1.0"
+        },
+        {
+         "c": "text",
+         "key": "ernursing.b1.r1c1.1",
+         "w": 42
+        }
+       ]
+      },
+      {
+       "label": "보험유형",
+       "style": [
+        "required"
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b1.r1c3.0",
+         "options": [
+          "10 : 건강보험",
+          "20 : 의료급여 1종",
+          "21 : 의료급여 2종",
+          "30 : 자동차보험",
+          "40 : 산재보험",
+          "50 : 일반",
+          "88 : 기타",
+          "99 : 미상"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "초진"
+      },
+      {
+       "items": [
+        {
+         "c": "check",
+         "key": "ernursing.b1.r1c5.0",
+         "options": [
+          "초진"
+         ]
+        },
+        {
+         "c": "date",
+         "key": "ernursing.b1.r1c5.1"
+        },
+        {
+         "c": "text",
+         "key": "ernursing.b1.r1c5.2",
+         "w": 42
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "현주소",
+       "style": [
+        "required"
+       ]
+      },
+      {
+       "colSpan": 3,
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b1.r2c1.0",
+         "w": 60
+        },
+        {
+         "c": "button",
+         "text": "검색"
+        },
+        {
+         "c": "text",
+         "key": "ernursing.b1.r2c1.2",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "지참 품목"
+      },
+      {
+       "items": [
+        {
+         "c": "check",
+         "key": "ernursing.b1.r2c3.0",
+         "options": [
+          "진료의뢰서",
+          "의무기록사본",
+          "필름",
+          "CD",
+          "해당없음"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "내원시교육"
+      },
+      {
+       "colSpan": 5,
+       "items": [
+        {
+         "c": "check",
+         "key": "ernursing.b1.r3c1.0",
+         "options": [
+          "접수안내",
+          "낙상방지",
+          "도난방지",
+          "보호자교육",
+          "금연"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "발병일시"
+      },
+      {
+       "items": [
+        {
+         "c": "date",
+         "key": "ernursing.b1.r4c1.0"
+        },
+        {
+         "c": "text",
+         "key": "ernursing.b1.r4c1.1",
+         "w": 42
+        },
+        {
+         "c": "check",
+         "key": "ernursing.b1.r4c1.2",
+         "options": [
+          "미상"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "내원경로",
+       "style": [
+        "required"
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b1.r4c3.0",
+         "options": [
+          "1 : 직접내원",
+          "2 : 외부에서전원",
+          "3 : 외래에서의뢰",
+          "8 : 기타",
+          "9 : 미상"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "내원수단",
+       "style": [
+        "required"
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b1.r4c5.0",
+         "options": [
+          "10 : 119 구급차",
+          "21 : 의료기관 구급차",
+          "22 : 기타 구급차",
+          "30 : 경찰차",
+          "40 : 항공이송",
+          "60 : 기타 자동차",
+          "70 : 도보",
+          "88 : 기타",
+          "99 : 미상"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "내원사유\n(질병여부)",
+       "style": [
+        "required"
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b1.r5c1.0",
+         "options": [
+          "1 : 질병",
+          "2 : 질병 외",
+          "8 : 기타",
+          "9 : 미상"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "의도성여부"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b1.r5c3.0",
+         "options": [
+          "1 : 비의도적사고",
+          "2 : 자해,자살",
+          "3 : 폭력,타살",
+          "8 : 기타",
+          "9 : 미상"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "손상기전"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b1.r5c5.0",
+         "options": [
+          "10 : 운수사고",
+          "20 : 추락",
+          "21 : 미끄러짐",
+          "30 : 베임,찔림",
+          "40 : 부딪힘",
+          "50 : 화상",
+          "60 : 중독",
+          "88 : 기타",
+          "99 : 미상"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "전원 온 기관"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b1.r6c1.0",
+         "options": [
+          "1 : 상급종합",
+          "2 : 종합",
+          "3 : 병원",
+          "4 : 의원",
+          "8 : 기타"
+         ],
+         "w": 92
+        },
+        {
+         "c": "text",
+         "key": "ernursing.b1.r6c1.1",
+         "w": 52
+        },
+        {
+         "c": "button",
+         "text": "검색"
+        }
+       ]
+      },
+      {
+       "label": "기관명"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b1.r6c3.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "119구급대"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b1.r6c5.0",
+         "options": [
+          "1 : 예",
+          "2 : 아니오"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "격리병상 및\n격리구역"
+      },
+      {
+       "colSpan": 5,
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b1.r7c1.0",
+         "options": [
+          "해당없음",
+          "음압격리",
+          "일반격리",
+          "코호트격리"
+         ]
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     26,
+     104,
+     152,
+     104,
+     152,
+     104,
+     198
+    ],
+    "rows": [
+     [
+      {
+       "rowSpan": 7,
+       "label": "사\n고\n상\n세",
+       "style": [
+        "bold"
+       ]
+      },
+      {
+       "label": "거주지역"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b2.r0c2.0",
+         "options": [
+          "01 : 관내거주",
+          "02 : 관외거주",
+          "03 : 외국거주"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "국적"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b2.r0c4.0",
+         "options": [
+          "01 : 내국인",
+          "02 : 외국인",
+          "97 : 해당없음"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "병원 전\n처치 제공자"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b2.r0c6.0",
+         "options": [
+          "01 : 119 구급대원",
+          "02 : 의료인",
+          "03 : 보호자",
+          "97 : 해당없음",
+          "99 : 기타"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "음주여부"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b2.r1c1.0",
+         "options": [
+          "Y : 음주",
+          "N : 음주하지 않음",
+          "U : 미상"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "보육시설종류"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b2.r1c3.0",
+         "options": [
+          "97 : 해당없음",
+          "01 : 어린이집",
+          "02 : 유치원",
+          "03 : 학교"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "사망 주 원인"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b2.r1c5.0",
+         "options": [
+          "97 : 해당없음",
+          "01 : 손상",
+          "02 : 질병",
+          "99 : 미상"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "손상지역"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b2.r2c1.0",
+         "options": [
+          "01 : 관내",
+          "02 : 관외",
+          "99 : 미상"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "사고장소"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b2.r2c3.0",
+         "options": [
+          "01 : 가정(마당,정원 포함)",
+          "02 : 도로",
+          "03 : 학교",
+          "04 : 작업장",
+          "05 : 운동시설",
+          "06 : 상업시설",
+          "88 : 기타"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "사고시 활동"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b2.r2c5.0",
+         "options": [
+          "01 : 업무",
+          "02 : 운동",
+          "03 : 여가",
+          "05 : 일상생활",
+          "88 : 기타"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "천재지변유형"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b2.r3c1.0",
+         "options": [
+          "97 : 해당없음",
+          "01 : 폭우,홍수",
+          "02 : 폭설",
+          "03 : 지진",
+          "88 : 기타"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "손상기전유형"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b2.r3c3.0",
+         "options": [
+          "A01 : 자전거",
+          "A02 : 오토바이",
+          "A03 : 승용차",
+          "B01 : 낙상",
+          "B05 : 베임,찔림",
+          "88 : 기타"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "손상당사자"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b2.r3c5.0",
+         "options": [
+          "1 : 운전자",
+          "2 : 승객",
+          "3 : 보행자",
+          "8 : 기타",
+          "9 : 미상"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "손상유형"
+      },
+      {
+       "colSpan": 5,
+       "items": [
+        {
+         "c": "check",
+         "key": "ernursing.b2.r4c1.0",
+         "options": [
+          "타박상,표재성손상(찰과상 등)",
+          "열상,물림,개방성상처",
+          "외상절단",
+          "염좌,탈골",
+          "골절",
+          "뇌진탕",
+          "화상",
+          "신체기관의손상(내부장기손상)",
+          "알수없음",
+          "기타"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "손상발생부위"
+      },
+      {
+       "colSpan": 5,
+       "items": [
+        {
+         "c": "check",
+         "key": "ernursing.b2.r5c1.0",
+         "options": [
+          "머리",
+          "얼굴",
+          "목",
+          "가슴",
+          "배",
+          "척추",
+          "상지",
+          "하지",
+          "피부",
+          "전신적",
+          "알수없음",
+          "기타"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "보호장구"
+      },
+      {
+       "colSpan": 5,
+       "items": [
+        {
+         "c": "check",
+         "key": "ernursing.b2.r6c1.0",
+         "options": [
+          "안전벨트",
+          "아동용좌석",
+          "전면에어백",
+          "측면에어백",
+          "헬멧",
+          "무릎 및 관절보호대",
+          "기타",
+          "전혀 착용 안함",
+          "비해당",
+          "미상"
+         ]
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     130,
+     710
+    ],
+    "rows": [
+     [
+      {
+       "label": "주증상",
+       "style": [
+        "required"
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b3.r0c1.0",
+         "w": 70
+        },
+        {
+         "c": "button",
+         "text": "검색"
+        },
+        {
+         "c": "text",
+         "key": "ernursing.b3.r0c1.2",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "증상-2"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b3.r1c1.0",
+         "w": 70
+        },
+        {
+         "c": "button",
+         "text": "검색"
+        },
+        {
+         "c": "text",
+         "key": "ernursing.b3.r1c1.2",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "증상-3"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b3.r2c1.0",
+         "w": 70
+        },
+        {
+         "c": "button",
+         "text": "검색"
+        },
+        {
+         "c": "text",
+         "key": "ernursing.b3.r2c1.2",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "기타증상 Text"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b3.r3c1.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "응급증상해당여부",
+       "style": [
+        "required"
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "radio",
+         "key": "ernursing.b3.r4c1.0",
+         "options": [
+          "응급",
+          "비응급"
+         ]
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "grid",
+    "key": "ernursing.b4",
+    "title": "Allergy",
+    "buttons": [
+     "알러지/감염",
+     "추가"
+    ],
+    "columns": [
+     {
+      "header": "진단일자",
+      "w": 110
+     },
+     {
+      "header": "약알러지 증상"
+     },
+     {
+      "header": "약알러지 기타"
+     }
+    ],
+    "rows": 2
+   },
+   {
+    "type": "line",
+    "items": [
+     {
+      "c": "tabs",
+      "items": [
+       "현병력/Plan/Progress",
+       "History"
+      ],
+      "active": 0
+     }
+    ]
+   },
+   {
+    "type": "line",
+    "items": [
+     {
+      "c": "label",
+      "text": "기록일"
+     },
+     {
+      "c": "date",
+      "key": "ernursing.b6.1"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     840
+    ],
+    "rows": [
+     [
+      {
+       "colSpan": 1,
+       "label": "· P.I.",
+       "style": [
+        "head"
+       ]
+      }
+     ],
+     [
+      {
+       "items": [
+        {
+         "c": "textarea",
+         "key": "ernursing.b7.r1c0.0",
+         "h": 54
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "colSpan": 1,
+       "label": "· R.O.S.",
+       "style": [
+        "head"
+       ]
+      }
+     ],
+     [
+      {
+       "items": [
+        {
+         "c": "textarea",
+         "key": "ernursing.b7.r3c0.0",
+         "h": 30
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "colSpan": 1,
+       "label": "· P/Ex.",
+       "style": [
+        "head"
+       ]
+      }
+     ],
+     [
+      {
+       "items": [
+        {
+         "c": "textarea",
+         "key": "ernursing.b7.r5c0.0",
+         "h": 30
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "colSpan": 1,
+       "label": "· N/Ex.",
+       "style": [
+        "head"
+       ]
+      }
+     ],
+     [
+      {
+       "items": [
+        {
+         "c": "textarea",
+         "key": "ernursing.b7.r7c0.0",
+         "h": 30
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "colSpan": 1,
+       "label": "· Impression.",
+       "style": [
+        "head"
+       ]
+      }
+     ],
+     [
+      {
+       "items": [
+        {
+         "c": "textarea",
+         "key": "ernursing.b7.r9c0.0",
+         "h": 30
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     96,
+     64,
+     260,
+     96,
+     64,
+     260
+    ],
+    "rows": [
+     [
+      {
+       "colSpan": 6,
+       "label": "과거력",
+       "style": [
+        "head"
+       ]
+      }
+     ],
+     [
+      {
+       "label": "당뇨"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b8.r1c1.0",
+         "options": [
+          "-",
+          "유",
+          "무"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b8.r1c2.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "고혈압"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b8.r1c4.0",
+         "options": [
+          "-",
+          "유",
+          "무"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b8.r1c5.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "수술력"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b8.r2c1.0",
+         "options": [
+          "-",
+          "유",
+          "무"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b8.r2c2.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "심질환"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b8.r2c4.0",
+         "options": [
+          "-",
+          "유",
+          "무"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b8.r2c5.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "신질환"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b8.r3c1.0",
+         "options": [
+          "-",
+          "유",
+          "무"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b8.r3c2.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "호흡기질환"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b8.r3c4.0",
+         "options": [
+          "-",
+          "유",
+          "무"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b8.r3c5.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "간질환"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b8.r4c1.0",
+         "options": [
+          "-",
+          "유",
+          "무"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b8.r4c2.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "뇌혈관질환"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b8.r4c4.0",
+         "options": [
+          "-",
+          "유",
+          "무"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b8.r4c5.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "Neoplasm"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b8.r5c1.0",
+         "options": [
+          "-",
+          "유",
+          "무"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b8.r5c2.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "기타"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b8.r5c4.0",
+         "options": [
+          "-",
+          "유",
+          "무"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b8.r5c5.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     150,
+     270,
+     150,
+     270
+    ],
+    "rows": [
+     [
+      {
+       "colSpan": 4,
+       "label": "응급진료결과",
+       "style": [
+        "bold",
+        "required"
+       ]
+      }
+     ],
+     [
+      {
+       "colSpan": 4,
+       "items": [
+        {
+         "c": "radio",
+         "key": "ernursing.b9.r1c0.0",
+         "options": [
+          "귀가",
+          "전원",
+          "입원",
+          "사망",
+          "기타",
+          "미상"
+         ]
+        }
+       ],
+       "style": [
+        "spread"
+       ]
+      }
+     ],
+     [
+      {
+       "label": "세부 결과"
+      },
+      {
+       "colSpan": 3,
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b9.r2c1.0",
+         "options": [
+          "11 : 증상이 호전되어 귀가",
+          "12 : 자의퇴실",
+          "21 : 전문의료를 위한 전원",
+          "22 : 환자 사정으로 전원",
+          "31 : 병실로 입원",
+          "32 : 중환자실로 입원",
+          "33 : 수술(시술)실로 간 후 병실로 입원",
+          "41 : 사망",
+          "88 : 기타",
+          "99 : 미상"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "입원경로"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b9.r3c1.0",
+         "options": [
+          "11 : 병실로 입원",
+          "12 : 응급전용 입원실로 입원",
+          "21 : 중환자실로 입원",
+          "22 : 응급전용 중환자실로 입원"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "전원 보낼 기관"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b9.r3c3.0",
+         "w": 52
+        },
+        {
+         "c": "button",
+         "text": "검색"
+        },
+        {
+         "c": "text",
+         "key": "ernursing.b9.r3c3.2",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "기타 Text"
+      },
+      {
+       "colSpan": 3,
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b9.r4c1.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "최종진료구역"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b9.r5c1.0",
+         "options": [
+          "1 : 소아응급환자 진료구역",
+          "2 : 응급환자 진료구역",
+          "3 : 중증응급환자 진료구역",
+          "4 : 격리 진료구역"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "주진료과"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b9.r5c3.0",
+         "options": [
+          "JA : 응급의학과",
+          "OS : 정형외과",
+          "NS : 신경외과",
+          "GS : 외과",
+          "IM : 내과",
+          "NR : 신경과",
+          "CS : 흉부외과",
+          "PD : 소아청소년과"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "주진료의"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b9.r6c1.0",
+         "options": [
+          "예시 의사",
+          "예시 정형외과의",
+          "예시 신경외과의",
+          "예시 내과의"
+         ],
+         "w": 110
+        },
+        {
+         "c": "label",
+         "text": "면허번호"
+        },
+        {
+         "c": "text",
+         "key": "ernursing.b9.r6c1.2",
+         "w": 60,
+         "readOnly": true
+        }
+       ]
+      },
+      {
+       "label": "전문의 여부"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b9.r6c3.0",
+         "options": [
+          "1 : 전문의 진료 없음",
+          "2 : 응급실 담당 전문의 진료만 있음",
+          "3 : 응급실 담당 전문의 진료와 타과 협진"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "주된 진료를 받은\n응급의료센터"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b9.r7c1.0",
+         "options": [
+          "1 : 권역응급의료센터",
+          "2 : 지역응급의료센터",
+          "3 : 지역응급의료기관"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "3대중증"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b9.r7c3.0",
+         "options": [
+          "해당없음",
+          "심근경색",
+          "뇌졸중",
+          "중증외상"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "응급실퇴실일시",
+       "style": [
+        "required"
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "date",
+         "key": "ernursing.b9.r8c1.0"
+        },
+        {
+         "c": "text",
+         "key": "ernursing.b9.r8c1.1",
+         "w": 42
+        }
+       ]
+      },
+      {
+       "label": "입원일시",
+       "style": [
+        "required"
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "date",
+         "key": "ernursing.b9.r8c3.0"
+        },
+        {
+         "c": "text",
+         "key": "ernursing.b9.r8c3.1",
+         "w": 42
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "입원정보"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b9.r9c1.0",
+         "w": 90,
+         "readOnly": true,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "입원후 결과",
+       "style": [
+        "required"
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b9.r9c3.0",
+         "options": [
+          "11 : 정상퇴원",
+          "12 : 자의퇴원",
+          "13 : 가망 없는 퇴원",
+          "21 : 전문의료를 요하므로 전원",
+          "22 : 환자 또는 보호자 사정으로 전원",
+          "23 : 요양병원으로 전원",
+          "40 : 사망",
+          "88 : 기타",
+          "99 : 미상"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "퇴원일시",
+       "style": [
+        "required"
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "date",
+         "key": "ernursing.b9.r10c1.0"
+        },
+        {
+         "c": "text",
+         "key": "ernursing.b9.r10c1.1",
+         "w": 42
+        }
+       ]
+      },
+      {
+       "label": "접수번호"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b9.r10c3.0",
+         "w": 90,
+         "readOnly": true,
+         "grow": true
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     104,
+     84,
+     104,
+     84,
+     104,
+     104,
+     70,
+     186
+    ],
+    "rows": [
+     [
+      {
+       "label": "환자 내원시 반응"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b10.r0c1.0",
+         "options": [
+          "A : Alert",
+          "V : Verbal",
+          "P : Pain",
+          "U : Unresponse"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "수축기 혈압"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b10.r0c3.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "이완기 혈압"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b10.r0c5.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "혈압"
+      },
+      {
+       "items": [
+        {
+         "c": "check",
+         "key": "ernursing.b10.r0c7.0",
+         "options": [
+          "측정불가"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "분당 맥박수"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b10.r1c1.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "분당 호흡수"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b10.r1c3.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "내원시 체온"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b10.r1c5.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "체온"
+      },
+      {
+       "items": [
+        {
+         "c": "check",
+         "key": "ernursing.b10.r1c7.0",
+         "options": [
+          "체온 Low"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "키(cm)"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b10.r2c1.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "체중(kg)"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b10.r2c3.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "SPO2(%)"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b10.r2c5.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "GCS"
+      },
+      {
+       "items": [
+        {
+         "c": "button",
+         "text": "GCS"
+        },
+        {
+         "c": "text",
+         "key": "ernursing.b10.r2c7.1",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "RTS"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "ernursing.b10.r3c1.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "흡연력"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b10.r3c3.0",
+         "options": [
+          "01 : Yes",
+          "02 : No",
+          "99 : 미상"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "임신여부"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "ernursing.b10.r3c5.0",
+         "options": [
+          "01 : Yes",
+          "02 : No",
+          "97 : 해당없음"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "LMP"
+      },
+      {
+       "items": [
+        {
+         "c": "check",
+         "key": "ernursing.b10.r3c7.0",
+         "options": [
+          "LMP"
+         ]
+        },
+        {
+         "c": "date",
+         "key": "ernursing.b10.r3c7.1"
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "line",
+    "items": [
+     {
+      "c": "label",
+      "text": "",
+      "w": 560
+     },
+     {
+      "c": "label",
+      "text": "작성자"
+     },
+     {
+      "c": "text",
+      "key": "ernursing.b11.2",
+      "w": 90
+     },
+     {
+      "c": "button",
+      "text": "검색"
+     }
+    ]
+   }
+  ],
+  "patient": {
+   "sex": "F",
+   "age": "63"
+  },
+  "look": "screen"
+ },
+ {
+  "id": "erinitial",
+  "title": "응급실 초진기록",
+  "department": "응급의학과",
+  "summary": "응급실 의사 초진 기록 (주증상 · 현병력 · 활력징후 · Impression)",
+  "labelWidth": 150,
+  "writtenOnKey": "erinitial.writtenOn",
+  "blocks": [
+   {
+    "type": "table",
+    "columns": [
+     84,
+     230,
+     70,
+     190,
+     76,
+     190
+    ],
+    "rows": [
+     [
+      {
+       "label": "환자번호",
+       "style": [
+        "required"
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "patient",
+         "field": "id"
+        },
+        {
+         "c": "patient",
+         "field": "name"
+        },
+        {
+         "c": "patient",
+         "field": "sexAge"
+        }
+       ]
+      },
+      {
+       "label": "진료일"
+      },
+      {
+       "items": [
+        {
+         "c": "date",
+         "key": "erinitial.b0.r0c3.0"
+        },
+        {
+         "c": "text",
+         "key": "erinitial.b0.r0c3.1",
+         "w": 42
+        }
+       ]
+      },
+      {
+       "label": "진행단계"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "erinitial.b0.r0c5.0",
+         "options": [
+          "접수",
+          "진료중",
+          "입원결정",
+          "입원완료",
+          "귀가",
+          "전원"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "보험유형"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "erinitial.b0.r1c1.0",
+         "options": [
+          "10 : 건강보험",
+          "20 : 의료급여 1종",
+          "21 : 의료급여 2종",
+          "30 : 자동차보험",
+          "40 : 산재보험",
+          "50 : 일반",
+          "88 : 기타",
+          "99 : 미상"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "감염"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "erinitial.b0.r1c3.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "진료 구분"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "erinitial.b0.r1c5.0",
+         "options": [
+          "응급",
+          "비응급"
+         ]
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "grid",
+    "key": "erinitial.b1",
+    "title": "주증상",
+    "buttons": [
+     "추가",
+     "삭제"
+    ],
+    "columns": [
+     {
+      "header": "주증상"
+     },
+     {
+      "header": "발병일시",
+      "w": 150
+     }
+    ],
+    "rows": 3
+   },
+   {
+    "type": "line",
+    "items": [
+     {
+      "c": "tabs",
+      "items": [
+       "현병력/PLAN/PROGRESS",
+       "History"
+      ],
+      "active": 0
+     }
+    ]
+   },
+   {
+    "type": "line",
+    "items": [
+     {
+      "c": "label",
+      "text": "기록일"
+     },
+     {
+      "c": "date",
+      "key": "erinitial.b3.1"
+     }
+    ]
+   },
+   {
+    "type": "line",
+    "items": [
+     {
+      "c": "tabs",
+      "items": [
+       "[P.I] [R.O.S] [P/Ex] [N/Ex] [IMP]",
+       "[PLAN] [PROGRESS]"
+      ],
+      "active": 0
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     840
+    ],
+    "rows": [
+     [
+      {
+       "colSpan": 1,
+       "label": "· P.I.",
+       "style": [
+        "head"
+       ]
+      }
+     ],
+     [
+      {
+       "items": [
+        {
+         "c": "textarea",
+         "key": "erinitial.b5.r1c0.0",
+         "h": 84
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "colSpan": 1,
+       "label": "· R.O.S.",
+       "style": [
+        "head"
+       ]
+      }
+     ],
+     [
+      {
+       "items": [
+        {
+         "c": "textarea",
+         "key": "erinitial.b5.r3c0.0",
+         "h": 30
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "colSpan": 1,
+       "label": "· P/Ex.",
+       "style": [
+        "head"
+       ]
+      }
+     ],
+     [
+      {
+       "items": [
+        {
+         "c": "textarea",
+         "key": "erinitial.b5.r5c0.0",
+         "h": 44
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "colSpan": 1,
+       "label": "· N/Ex.",
+       "style": [
+        "head"
+       ]
+      }
+     ],
+     [
+      {
+       "items": [
+        {
+         "c": "textarea",
+         "key": "erinitial.b5.r7c0.0",
+         "h": 30
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "grid",
+    "key": "erinitial.b6",
+    "title": "Impression",
+    "buttons": [
+     "추가",
+     "삭제"
+    ],
+    "columns": [
+     {
+      "header": "상병코드",
+      "w": 90
+     },
+     {
+      "header": "상병영문명칭"
+     },
+     {
+      "header": "주상병구분",
+      "w": 110
+     }
+    ],
+    "rows": 3
+   },
+   {
+    "type": "table",
+    "columns": [
+     110,
+     160,
+     100,
+     160,
+     100,
+     210
+    ],
+    "rows": [
+     [
+      {
+       "colSpan": 6,
+       "label": "활력징후/의식상태",
+       "style": [
+        "head"
+       ]
+      }
+     ],
+     [
+      {
+       "label": "혈압(mmHg)"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "erinitial.b7.r1c1.0",
+         "w": 46
+        },
+        {
+         "c": "label",
+         "text": "/"
+        },
+        {
+         "c": "text",
+         "key": "erinitial.b7.r1c1.2",
+         "w": 46
+        }
+       ]
+      },
+      {
+       "label": "GCS"
+      },
+      {
+       "items": [
+        {
+         "c": "button",
+         "text": "GCS"
+        },
+        {
+         "c": "text",
+         "key": "erinitial.b7.r1c3.1",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "RTS_W"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "erinitial.b7.r1c5.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "맥박(회/분)"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "erinitial.b7.r2c1.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "의식상태"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "erinitial.b7.r2c3.0",
+         "options": [
+          "Alert",
+          "Drowsy",
+          "Stupor",
+          "Semicoma",
+          "Coma"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "흡연력"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "erinitial.b7.r2c5.0",
+         "options": [
+          "Yes",
+          "No",
+          "미상"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "호흡(회/분)"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "erinitial.b7.r3c1.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "환자분류"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "erinitial.b7.r3c3.0",
+         "options": [
+          "Ⅰ",
+          "Ⅱ",
+          "Ⅲ",
+          "Ⅳ",
+          "Ⅴ"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "임신여부"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "erinitial.b7.r3c5.0",
+         "options": [
+          "Yes",
+          "No",
+          "해당없음"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "체온(℃)"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "erinitial.b7.r4c1.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "SpO₂(%)"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "erinitial.b7.r4c3.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "LMP"
+      },
+      {
+       "items": [
+        {
+         "c": "check",
+         "key": "erinitial.b7.r4c5.0",
+         "options": [
+          "LMP"
+         ]
+        },
+        {
+         "c": "date",
+         "key": "erinitial.b7.r4c5.1"
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "체중(kg)"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "erinitial.b7.r5c1.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "키(cm)"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "erinitial.b7.r5c3.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "Shock Index"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "erinitial.b7.r5c5.0",
+         "w": 90,
+         "readOnly": true,
+         "grow": true
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     96,
+     64,
+     260,
+     96,
+     64,
+     260
+    ],
+    "rows": [
+     [
+      {
+       "colSpan": 6,
+       "label": "과거력",
+       "style": [
+        "head"
+       ]
+      }
+     ],
+     [
+      {
+       "label": "당뇨"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "erinitial.b8.r1c1.0",
+         "options": [
+          "-",
+          "유",
+          "무"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "erinitial.b8.r1c2.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "고혈압"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "erinitial.b8.r1c4.0",
+         "options": [
+          "-",
+          "유",
+          "무"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "erinitial.b8.r1c5.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "수술력"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "erinitial.b8.r2c1.0",
+         "options": [
+          "-",
+          "유",
+          "무"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "erinitial.b8.r2c2.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "심질환"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "erinitial.b8.r2c4.0",
+         "options": [
+          "-",
+          "유",
+          "무"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "erinitial.b8.r2c5.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "신질환"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "erinitial.b8.r3c1.0",
+         "options": [
+          "-",
+          "유",
+          "무"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "erinitial.b8.r3c2.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "호흡기질환"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "erinitial.b8.r3c4.0",
+         "options": [
+          "-",
+          "유",
+          "무"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "erinitial.b8.r3c5.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "간질환"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "erinitial.b8.r4c1.0",
+         "options": [
+          "-",
+          "유",
+          "무"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "erinitial.b8.r4c2.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "뇌혈관질환"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "erinitial.b8.r4c4.0",
+         "options": [
+          "-",
+          "유",
+          "무"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "erinitial.b8.r4c5.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "Neoplasm"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "erinitial.b8.r5c1.0",
+         "options": [
+          "-",
+          "유",
+          "무"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "erinitial.b8.r5c2.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "기타"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "erinitial.b8.r5c4.0",
+         "options": [
+          "-",
+          "유",
+          "무"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "erinitial.b8.r5c5.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     840
+    ],
+    "rows": [
+     [
+      {
+       "colSpan": 1,
+       "label": "· PLAN",
+       "style": [
+        "head"
+       ]
+      }
+     ],
+     [
+      {
+       "items": [
+        {
+         "c": "textarea",
+         "key": "erinitial.b9.r1c0.0",
+         "h": 44
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "line",
+    "items": [
+     {
+      "c": "label",
+      "text": "",
+      "w": 560
+     },
+     {
+      "c": "label",
+      "text": "작성의"
+     },
+     {
+      "c": "text",
+      "key": "erinitial.b10.2",
+      "w": 90
+     },
+     {
+      "c": "button",
+      "text": "검색"
+     }
+    ]
+   }
+  ],
+  "patient": {
+   "sex": "F",
+   "age": "63"
+  },
+  "look": "screen"
+ },
+ {
+  "id": "dcsummary",
+  "title": "퇴원요약지",
+  "department": "정형외과",
+  "summary": "퇴원요약 (주진단 · 수술 · 퇴원시 상태 · 퇴원 후 계획)",
+  "labelWidth": 150,
+  "writtenOnKey": "dcsummary.writtenOn",
+  "blocks": [
+   {
+    "type": "heading",
+    "text": "퇴원요약지"
+   },
+   {
+    "type": "table",
+    "columns": [
+     70,
+     130,
+     60,
+     110,
+     60,
+     310
+    ],
+    "rows": [
+     [
+      {
+       "label": "등록번호",
+       "style": [
+        "bold"
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "patient",
+         "field": "id"
+        }
+       ]
+      },
+      {
+       "label": "성별",
+       "style": [
+        "bold"
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "patient",
+         "field": "sex"
+        }
+       ]
+      },
+      {
+       "label": "성명",
+       "style": [
+        "bold"
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "patient",
+         "field": "name"
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "나이",
+       "style": [
+        "bold"
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "patient",
+         "field": "age"
+        }
+       ]
+      },
+      {
+       "label": "진료과",
+       "style": [
+        "bold"
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "patient",
+         "field": "dept"
+        }
+       ]
+      },
+      {
+       "label": "병실",
+       "style": [
+        "bold"
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "dcsummary.b1.r1c5.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     90,
+     282,
+     64,
+     120,
+     64,
+     120
+    ],
+    "rows": [
+     [
+      {
+       "label": "입퇴원기간"
+      },
+      {
+       "items": [
+        {
+         "c": "date",
+         "key": "dcsummary.b2.r0c1.0"
+        },
+        {
+         "c": "label",
+         "text": "~"
+        },
+        {
+         "c": "date",
+         "key": "dcsummary.b2.r0c1.2"
+        }
+       ]
+      },
+      {
+       "label": "작성의"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "dcsummary.b2.r0c3.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "진료의"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "dcsummary.b2.r0c5.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     740
+    ],
+    "rows": [
+     [
+      {
+       "label": "1. C/C",
+       "style": [
+        "head"
+       ]
+      }
+     ],
+     [
+      {
+       "items": [
+        {
+         "c": "textarea",
+         "key": "dcsummary.b3.r1c0.0",
+         "h": 30
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     84,
+     90,
+     396,
+     100,
+     70
+    ],
+    "rows": [
+     [
+      {
+       "label": "2. 진단",
+       "style": [
+        "left",
+        "bold"
+       ]
+      },
+      {
+       "label": "진단코드"
+      },
+      {
+       "label": "진단명"
+      },
+      {
+       "label": "구분"
+      },
+      {
+       "label": "POA"
+      }
+     ],
+     [
+      {
+       "rowSpan": 1,
+       "label": "주 진단"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "dcsummary.b4.r1c1.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "dcsummary.b4.r1c2.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "dcsummary.b4.r1c3.0",
+         "options": [
+          "주상병",
+          "보조상병",
+          "R/O상병"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "dcsummary.b4.r1c4.0",
+         "options": [
+          "Y",
+          "N",
+          "U",
+          "W"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "rowSpan": 3,
+       "label": "기타 진단"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "dcsummary.b4.r2c1.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "dcsummary.b4.r2c2.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "dcsummary.b4.r2c3.0",
+         "options": [
+          "주상병",
+          "보조상병",
+          "R/O상병"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "dcsummary.b4.r2c4.0",
+         "options": [
+          "Y",
+          "N",
+          "U",
+          "W"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "dcsummary.b4.r3c0.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "dcsummary.b4.r3c1.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "dcsummary.b4.r3c2.0",
+         "options": [
+          "주상병",
+          "보조상병",
+          "R/O상병"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "dcsummary.b4.r3c3.0",
+         "options": [
+          "Y",
+          "N",
+          "U",
+          "W"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "dcsummary.b4.r4c0.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "dcsummary.b4.r4c1.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "dcsummary.b4.r4c2.0",
+         "options": [
+          "주상병",
+          "보조상병",
+          "R/O상병"
+         ]
+        }
+       ]
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "dcsummary.b4.r4c3.0",
+         "options": [
+          "Y",
+          "N",
+          "U",
+          "W"
+         ]
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     740
+    ],
+    "rows": [
+     [
+      {
+       "label": "3. Operation(procedure) of Name",
+       "style": [
+        "head"
+       ]
+      }
+     ],
+     [
+      {
+       "items": [
+        {
+         "c": "textarea",
+         "key": "dcsummary.b5.r1c0.0",
+         "h": 36
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     740
+    ],
+    "rows": [
+     [
+      {
+       "label": "4. 원사인 (cause of death)",
+       "style": [
+        "head",
+        "required"
+       ]
+      }
+     ],
+     [
+      {
+       "items": [
+        {
+         "c": "textarea",
+         "key": "dcsummary.b6.r1c0.0",
+         "h": 26
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     740
+    ],
+    "rows": [
+     [
+      {
+       "colSpan": 1,
+       "label": "5. 퇴원시 환자상태",
+       "style": [
+        "head"
+       ]
+      }
+     ],
+     [
+      {
+       "items": [
+        {
+         "c": "radio",
+         "key": "dcsummary.b7.r1c0.0",
+         "options": [
+          "완쾌",
+          "경쾌",
+          "호전 안됨",
+          "진단뿐",
+          "가망 없는 퇴원",
+          "48시간 이내 사망",
+          "48시간 이후 사망"
+         ]
+        }
+       ],
+       "style": [
+        "grid5"
+       ]
+      }
+     ],
+     [
+      {
+       "colSpan": 1,
+       "label": "6. 퇴원형태",
+       "style": [
+        "head"
+       ]
+      }
+     ],
+     [
+      {
+       "items": [
+        {
+         "c": "radio",
+         "key": "dcsummary.b7.r3c0.0",
+         "options": [
+          "퇴원지시후",
+          "자의퇴원",
+          "타병원전원",
+          "탈원",
+          "사망퇴원"
+         ]
+        }
+       ],
+       "style": [
+        "spread"
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     740
+    ],
+    "rows": [
+     [
+      {
+       "label": "7. 경과 및 치료 내용",
+       "style": [
+        "head"
+       ]
+      }
+     ],
+     [
+      {
+       "items": [
+        {
+         "c": "textarea",
+         "key": "dcsummary.b8.r1c0.0",
+         "h": 66
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     100,
+     150,
+     100,
+     390
+    ],
+    "rows": [
+     [
+      {
+       "colSpan": 4,
+       "label": "8. 퇴원 후 계획",
+       "style": [
+        "head"
+       ]
+      }
+     ],
+     [
+      {
+       "label": "외래 예약일"
+      },
+      {
+       "items": [
+        {
+         "c": "date",
+         "key": "dcsummary.b9.r1c1.0"
+        }
+       ]
+      },
+      {
+       "label": "예약 진료과"
+      },
+      {
+       "items": [
+        {
+         "c": "select",
+         "key": "dcsummary.b9.r1c3.0",
+         "options": [
+          "JA : 응급의학과",
+          "OS : 정형외과",
+          "NS : 신경외과",
+          "GS : 외과",
+          "IM : 내과",
+          "NR : 신경과",
+          "CS : 흉부외과",
+          "PD : 소아청소년과"
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "퇴원약"
+      },
+      {
+       "colSpan": 3,
+       "items": [
+        {
+         "c": "text",
+         "key": "dcsummary.b9.r2c1.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "주의사항"
+      },
+      {
+       "colSpan": 3,
+       "items": [
+        {
+         "c": "textarea",
+         "key": "dcsummary.b9.r3c1.0",
+         "h": 30
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "line",
+    "items": [
+     {
+      "c": "label",
+      "text": "",
+      "w": 300
+     },
+     {
+      "c": "image",
+      "name": "logo",
+      "w": 110,
+      "h": 26
+     }
+    ]
+   }
+  ],
+  "patient": {
+   "sex": "F",
+   "age": "63"
+  }
+ },
+ {
+  "id": "erreferral",
+  "title": "응급환자진료의뢰서",
+  "department": "응급의학과",
+  "summary": "다른 병원으로 전원할 때 쓰는 응급환자 진료의뢰서",
+  "labelWidth": 150,
+  "writtenOnKey": "erreferral.writtenOn",
+  "blocks": [
+   {
+    "type": "heading",
+    "text": "응급환자진료의뢰서"
+   },
+   {
+    "type": "table",
+    "columns": [
+     60,
+     76,
+     170,
+     76,
+     120,
+     50,
+     188
+    ],
+    "rows": [
+     [
+      {
+       "rowSpan": 2,
+       "label": "환  자",
+       "style": [
+        "bold"
+       ]
+      },
+      {
+       "label": "성  명"
+      },
+      {
+       "items": [
+        {
+         "c": "patient",
+         "field": "name"
+        }
+       ]
+      },
+      {
+       "label": "생년월일"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "erreferral.b1.r0c4.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "성 별"
+      },
+      {
+       "items": [
+        {
+         "c": "patient",
+         "field": "sex"
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "주  소"
+      },
+      {
+       "colSpan": 5,
+       "items": [
+        {
+         "c": "text",
+         "key": "erreferral.b1.r1c1.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "rowSpan": 2,
+       "label": "보호자",
+       "style": [
+        "bold"
+       ]
+      },
+      {
+       "label": "성  명"
+      },
+      {
+       "items": [
+        {
+         "c": "text",
+         "key": "erreferral.b1.r2c2.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      },
+      {
+       "label": "전화번호"
+      },
+      {
+       "colSpan": 3,
+       "items": [
+        {
+         "c": "text",
+         "key": "erreferral.b1.r2c4.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "label": "주  소"
+      },
+      {
+       "colSpan": 5,
+       "items": [
+        {
+         "c": "text",
+         "key": "erreferral.b1.r3c1.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "colSpan": 2,
+       "label": "도착시간"
+      },
+      {
+       "colSpan": 5,
+       "items": [
+        {
+         "c": "date",
+         "key": "erreferral.b1.r4c1.0"
+        },
+        {
+         "c": "text",
+         "key": "erreferral.b1.r4c1.1",
+         "w": 42
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "colSpan": 2,
+       "label": "응급처치 시간"
+      },
+      {
+       "colSpan": 5,
+       "items": [
+        {
+         "c": "date",
+         "key": "erreferral.b1.r5c1.0"
+        },
+        {
+         "c": "text",
+         "key": "erreferral.b1.r5c1.1",
+         "w": 42
+        },
+        {
+         "c": "label",
+         "text": "~"
+        },
+        {
+         "c": "date",
+         "key": "erreferral.b1.r5c1.3"
+        },
+        {
+         "c": "text",
+         "key": "erreferral.b1.r5c1.4",
+         "w": 42
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "colSpan": 2,
+       "label": "응급처치 전\n환자상태"
+      },
+      {
+       "colSpan": 5,
+       "items": [
+        {
+         "c": "vbox",
+         "items": [
+          {
+           "c": "line",
+           "items": [
+            {
+             "c": "date",
+             "key": "erreferral.b1.r6c1.0.0.0"
+            },
+            {
+             "c": "text",
+             "key": "erreferral.b1.r6c1.0.0.1",
+             "w": 42
+            }
+           ]
+          },
+          {
+           "c": "line",
+           "items": [
+            {
+             "c": "label",
+             "text": "V/S  BP :"
+            },
+            {
+             "c": "text",
+             "key": "erreferral.b1.r6c1.0.1.1",
+             "w": 40
+            },
+            {
+             "c": "label",
+             "text": "/"
+            },
+            {
+             "c": "text",
+             "key": "erreferral.b1.r6c1.0.1.3",
+             "w": 40
+            },
+            {
+             "c": "label",
+             "text": "mmHg,  PR :"
+            },
+            {
+             "c": "text",
+             "key": "erreferral.b1.r6c1.0.1.5",
+             "w": 36
+            },
+            {
+             "c": "label",
+             "text": "회,  RR :"
+            },
+            {
+             "c": "text",
+             "key": "erreferral.b1.r6c1.0.1.7",
+             "w": 36
+            },
+            {
+             "c": "label",
+             "text": "회,  BT :"
+            },
+            {
+             "c": "text",
+             "key": "erreferral.b1.r6c1.0.1.9",
+             "w": 36
+            },
+            {
+             "c": "label",
+             "text": "℃"
+            }
+           ]
+          },
+          {
+           "c": "line",
+           "items": [
+            {
+             "c": "label",
+             "text": "SpO2 :"
+            },
+            {
+             "c": "text",
+             "key": "erreferral.b1.r6c1.0.2.1",
+             "w": 36
+            },
+            {
+             "c": "label",
+             "text": "%,  Mental state :"
+            },
+            {
+             "c": "select",
+             "key": "erreferral.b1.r6c1.0.2.3",
+             "options": [
+              "Alert",
+              "Drowsy",
+              "Stupor",
+              "Semicoma",
+              "Coma"
+             ],
+             "w": 96
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "colSpan": 2,
+       "label": "응급처치 후\n환자상태"
+      },
+      {
+       "colSpan": 5,
+       "items": [
+        {
+         "c": "vbox",
+         "items": [
+          {
+           "c": "line",
+           "items": [
+            {
+             "c": "date",
+             "key": "erreferral.b1.r7c1.0.0.0"
+            },
+            {
+             "c": "text",
+             "key": "erreferral.b1.r7c1.0.0.1",
+             "w": 42
+            }
+           ]
+          },
+          {
+           "c": "line",
+           "items": [
+            {
+             "c": "label",
+             "text": "V/S  BP :"
+            },
+            {
+             "c": "text",
+             "key": "erreferral.b1.r7c1.0.1.1",
+             "w": 40
+            },
+            {
+             "c": "label",
+             "text": "/"
+            },
+            {
+             "c": "text",
+             "key": "erreferral.b1.r7c1.0.1.3",
+             "w": 40
+            },
+            {
+             "c": "label",
+             "text": "mmHg,  PR :"
+            },
+            {
+             "c": "text",
+             "key": "erreferral.b1.r7c1.0.1.5",
+             "w": 36
+            },
+            {
+             "c": "label",
+             "text": "회,  RR :"
+            },
+            {
+             "c": "text",
+             "key": "erreferral.b1.r7c1.0.1.7",
+             "w": 36
+            },
+            {
+             "c": "label",
+             "text": "회,  BT :"
+            },
+            {
+             "c": "text",
+             "key": "erreferral.b1.r7c1.0.1.9",
+             "w": 36
+            },
+            {
+             "c": "label",
+             "text": "℃"
+            }
+           ]
+          },
+          {
+           "c": "line",
+           "items": [
+            {
+             "c": "label",
+             "text": "SpO2 :"
+            },
+            {
+             "c": "text",
+             "key": "erreferral.b1.r7c1.0.2.1",
+             "w": 36
+            },
+            {
+             "c": "label",
+             "text": "%,  Mental state :"
+            },
+            {
+             "c": "select",
+             "key": "erreferral.b1.r7c1.0.2.3",
+             "options": [
+              "Alert",
+              "Drowsy",
+              "Stupor",
+              "Semicoma",
+              "Coma"
+             ],
+             "w": 96
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "colSpan": 2,
+       "label": "응급처치 사항"
+      },
+      {
+       "colSpan": 5,
+       "items": [
+        {
+         "c": "textarea",
+         "key": "erreferral.b1.r8c1.0",
+         "h": 54
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "colSpan": 2,
+       "label": "다른 기관으로\n이송한 시각"
+      },
+      {
+       "colSpan": 5,
+       "items": [
+        {
+         "c": "date",
+         "key": "erreferral.b1.r9c1.0"
+        },
+        {
+         "c": "text",
+         "key": "erreferral.b1.r9c1.1",
+         "w": 42
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "colSpan": 2,
+       "label": "이송결정 이유"
+      },
+      {
+       "colSpan": 5,
+       "items": [
+        {
+         "c": "text",
+         "key": "erreferral.b1.r10c1.0",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "colSpan": 2,
+       "label": "송부서류 등"
+      },
+      {
+       "colSpan": 5,
+       "items": [
+        {
+         "c": "check",
+         "key": "erreferral.b1.r11c1.0",
+         "options": [
+          "응급실기록지",
+          "검사결과지",
+          "CD copy (영상검사)",
+          "기타"
+         ]
+        },
+        {
+         "c": "text",
+         "key": "erreferral.b1.r11c1.1",
+         "w": 90,
+         "grow": true
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "colSpan": 2,
+       "label": "이송구급차"
+      },
+      {
+       "colSpan": 5,
+       "items": [
+        {
+         "c": "vbox",
+         "items": [
+          {
+           "c": "line",
+           "items": [
+            {
+             "c": "label",
+             "text": "차량번호"
+            },
+            {
+             "c": "text",
+             "key": "erreferral.b1.r12c1.0.0.1",
+             "w": 110
+            }
+           ]
+          },
+          {
+           "c": "line",
+           "items": [
+            {
+             "c": "label",
+             "text": "동승 응급의료종사자"
+            },
+            {
+             "c": "text",
+             "key": "erreferral.b1.r12c1.0.1.1",
+             "w": 90,
+             "grow": true
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "colSpan": 2,
+       "label": "담당의사소견\n기타"
+      },
+      {
+       "colSpan": 5,
+       "items": [
+        {
+         "c": "textarea",
+         "key": "erreferral.b1.r13c1.0",
+         "h": 40
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "line",
+    "items": [
+     {
+      "c": "label",
+      "text": "담당의사로부터"
+     },
+     {
+      "c": "label",
+      "text": "환자의"
+     },
+     {
+      "c": "label",
+      "text": "응급진료"
+     },
+     {
+      "c": "label",
+      "text": "내용과"
+     },
+     {
+      "c": "label",
+      "text": "질병"
+     },
+     {
+      "c": "label",
+      "text": "상태,"
+     },
+     {
+      "c": "label",
+      "text": "지속적인"
+     },
+     {
+      "c": "label",
+      "text": "진료를"
+     },
+     {
+      "c": "label",
+      "text": "위한"
+     },
+     {
+      "c": "label",
+      "text": "타병원"
+     },
+     {
+      "c": "label",
+      "text": "전원("
+     },
+     {
+      "c": "check",
+      "key": "erreferral.b2.11",
+      "options": [
+       "본원사정",
+       "환자(보호자)요구"
+      ]
+     },
+     {
+      "c": "label",
+      "text": ")"
+     },
+     {
+      "c": "label",
+      "text": "관련사항에"
+     },
+     {
+      "c": "label",
+      "text": "대해"
+     },
+     {
+      "c": "label",
+      "text": "충분한"
+     },
+     {
+      "c": "label",
+      "text": "설명을"
+     },
+     {
+      "c": "label",
+      "text": "들었으며,"
+     },
+     {
+      "c": "label",
+      "text": "타"
+     },
+     {
+      "c": "label",
+      "text": "기관으로"
+     },
+     {
+      "c": "label",
+      "text": "전원에"
+     },
+     {
+      "c": "label",
+      "text": "따른"
+     },
+     {
+      "c": "label",
+      "text": "정보제공"
+     },
+     {
+      "c": "label",
+      "text": "및"
+     },
+     {
+      "c": "label",
+      "text": "진료내용을"
+     },
+     {
+      "c": "label",
+      "text": "회신하는"
+     },
+     {
+      "c": "label",
+      "text": "것에"
+     },
+     {
+      "c": "label",
+      "text": "동의합니다."
+     }
+    ]
+   },
+   {
+    "type": "line",
+    "items": [
+     {
+      "c": "label",
+      "text": "",
+      "w": 260
+     },
+     {
+      "c": "label",
+      "text": "환자 또는 대리인 (관계 :"
+     },
+     {
+      "c": "text",
+      "key": "erreferral.b3.2",
+      "w": 70
+     },
+     {
+      "c": "label",
+      "text": ")"
+     },
+     {
+      "c": "text",
+      "key": "erreferral.b3.4",
+      "w": 90
+     },
+     {
+      "c": "label",
+      "text": "(서명)"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "columns": [
+     150,
+     590
+    ],
+    "rows": [
+     [
+      {
+       "label": "대리인이 서명하게\n된 이유"
+      },
+      {
+       "items": [
+        {
+         "c": "check",
+         "key": "erreferral.b4.r0c1.0",
+         "options": [
+          "신체적, 정신적 장애",
+          "미성년자",
+          "환자의 심신에 중대한 나쁜 영향",
+          "환자 본인이 승낙에 관한 권한을 특정인에게 위임함"
+         ]
+        }
+       ]
+      }
+     ]
+    ]
+   },
+   {
+    "type": "line",
+    "items": [
+     {
+      "c": "label",
+      "text": "",
+      "w": 520
+     },
+     {
+      "c": "date",
+      "key": "erreferral.b5.1"
+     }
+    ]
+   },
+   {
+    "type": "line",
+    "items": [
+     {
+      "c": "label",
+      "text": "의료기관 :"
+     },
+     {
+      "c": "text",
+      "key": "erreferral.b6.1",
+      "w": 120
+     },
+     {
+      "c": "label",
+      "text": "담당의사 성명 :"
+     },
+     {
+      "c": "text",
+      "key": "erreferral.b6.3",
+      "w": 90
+     },
+     {
+      "c": "label",
+      "text": "(서명)"
+     },
+     {
+      "c": "label",
+      "text": "면허번호 :"
+     },
+     {
+      "c": "text",
+      "key": "erreferral.b6.6",
+      "w": 70
+     },
+     {
+      "c": "label",
+      "text": "호"
+     }
+    ]
+   },
+   {
+    "type": "line",
+    "items": [
+     {
+      "c": "label",
+      "text": "",
+      "w": 300
+     },
+     {
+      "c": "image",
+      "name": "logo",
+      "w": 110,
+      "h": 26
+     }
+    ]
+   }
+  ],
+  "patient": {
+   "sex": "M",
+   "age": "72"
+  }
  }
 ]

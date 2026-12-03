@@ -22,6 +22,7 @@ public sealed class EmrStore(string dataDir)
         var patients = JsonSerializer.Deserialize<List<Patient>>(File.ReadAllText(StorePath), EmrJson.Options)
             ?? throw new InvalidDataException($"{StorePath}가 비어 있습니다");
         patients.ForEach(p => p.Normalize());
+        MigrateLegacyIds(patients);
         var unknown = patients.FirstOrDefault(p => p.FormId is not null && Forms.FormCatalog.All.All(f => f.Id != p.FormId));
         if (unknown is not null)
         {
@@ -61,37 +62,81 @@ public sealed class EmrStore(string dataDir)
         File.Move(temp, StorePath, overwrite: true);
     }
 
-    sealed record SeedRecord(string Department, string Summary, string Content);
+    /// <summary>
+    /// 환자 번호가 <c>DEMO-NN</c>이던 버전이 만든 저장소를 지금 번호와 이름으로 옮긴다. 편집한 내용은 그대로 둔다.
+    /// </summary>
+    static void MigrateLegacyIds(List<Patient> patients)
+    {
+        foreach (var patient in patients)
+        {
+            if (Roster.FromLegacyId(patient.Id) is not { } id || Seed.Value.FirstOrDefault(p => p.Id == id) is not { } seed)
+            {
+                continue;
+            }
+
+            patient.Id = id;
+            patient.Name = seed.Name;
+        }
+    }
+
+    sealed record SeedRecord(
+        string Department,
+        string Summary,
+        string Content,
+        string[]? Diagnosis = null,
+        string[]? Vitals = null,
+        string[][]? Orders = null);
 
     static IReadOnlyList<Patient> BuildSeed()
     {
         using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("EmrDemo.Core.Seed.records.json")
             ?? throw new InvalidOperationException("시드 리소스가 없습니다");
         var records = JsonSerializer.Deserialize<List<SeedRecord>>(stream, EmrJson.Options)!;
+        var today = DateTime.Today;
+        var visitDate = today.ToString("yyyy-MM-dd");
 
         var charts = records.Select((record, i) =>
         {
+            var entry = Roster.At(i);
             var patient = new Patient
             {
-                Id = $"DEMO-{i + 1:00}",
-                Name = $"예시 환자 {i + 1:00}",
+                Id = entry.Id,
+                Name = entry.Name,
                 Department = record.Department,
-                VisitDate = "2026-07-28",
+                VisitDate = visitDate,
                 ChartText = record.Content,
-                Diagnoses = [new Diagnosis { Date = "2026/07/28", Code = "00", Name = "상병미정" }],
+                Diagnoses =
+                [
+                    record.Diagnosis is [var code, var name]
+                        ? new Diagnosis { Date = today.ToString("yyyy/MM/dd"), Code = code, Name = name }
+                        : new Diagnosis { Date = today.ToString("yyyy/MM/dd"), Code = "00", Name = "상병미정" },
+                ],
             };
+            if (record.Vitals is [var time, var sbp, var dbp, var pulse, var temp])
+            {
+                patient.Vitals.Add(new VitalSign { Date = visitDate, Time = time, Sbp = sbp, Dbp = dbp, Pulse = pulse, Temp = temp });
+            }
+
+            foreach (var order in record.Orders ?? [])
+            {
+                if (order is [var orderName, var dose, var frequency, var days, var route])
+                {
+                    patient.Orders.Add(new Order { Name = orderName, Dose = dose, Frequency = frequency, Days = days, Route = route });
+                }
+            }
+
             patient.Normalize();
             return patient;
         });
         var forms = Forms.FormCatalog.All.Select((form, i) =>
         {
-            var number = records.Count + i + 1;
+            var entry = Roster.At(records.Count + i);
             var patient = new Patient
             {
-                Id = $"DEMO-{number:00}",
-                Name = $"예시 환자 {number:00}",
+                Id = entry.Id,
+                Name = entry.Name,
                 Department = form.Department,
-                VisitDate = "2026-07-28",
+                VisitDate = visitDate,
                 FormId = form.Id,
             };
             patient.Normalize();
