@@ -102,7 +102,7 @@ sealed class MainForm : Form
         BackColor = Theme.Face;
         AutoScaleMode = AutoScaleMode.Dpi;
         AutoScaleDimensions = new SizeF(96f, 96f);
-        ClientSize = new Size(1540, 875);
+        ClientSize = new Size(1540, 960);
         MinimumSize = new Size(1100, 640);
         StartPosition = FormStartPosition.Manual;
         Location = new Point(0, 0);

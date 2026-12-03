@@ -73,7 +73,7 @@ dotnet src\EmrDemo.App\bin\Release\net10.0-windows\EmrDemo.dll --render=C:\tmp\e
 ```
 
 `--render=<png>`를 주면 창을 띄우지 않고 그 환자 화면을 그림 파일로 남기고 끝낸다(`--patient` 없으면 첫 환자, `--size`는 창 안쪽 크기,
-기본 1540x875). 화면 배율과 상관없이 100% 크기로 그린다. 문서용 화면과 모양 확인에 쓴다. 오류는 창 대신 `<png>.error.txt`에 남긴다.
+기본 1540x960). 화면 배율과 상관없이 100% 크기로 그린다. 문서용 화면과 모양 확인에 쓴다. 오류는 창 대신 `<png>.error.txt`에 남긴다.
 
 ## 구조화 서식지
 
