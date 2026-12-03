@@ -566,7 +566,9 @@ sealed class MainForm : Form
         var backdrop = ClinicalBackdrop.For(profile, patient.Department, today);
         var seed = Stable.Hash(patient.Id);
         var arrived = _started.AddMinutes(-(6 + Stable.Pick(seed, 150, 26)));
-        _banner.Show(profile, patient.Department, patient.VisitDate, backdrop, arrived);
+        // 둘레는 언제나 오늘 내원을 그린다(수진이력·기록지 목록과 같다). 저장된 진료 일자는 며칠 전 시드한 날일 수 있다.
+        var visitDate = today.ToString("yyyy-MM-dd");
+        _banner.Show(profile, patient.Department, visitDate, backdrop, arrived);
         _tabs.SetActive(form is not null ? $"기록작성 - {form.Title}" : "차트 / 슬립");
         _recordBar.SetStatus($"작성자 {Roster.UserName}({Roster.UserDepartment})  ·  작성중  ·  최종 서명 없음");
 
@@ -622,7 +624,7 @@ sealed class MainForm : Form
             new([measured.AddMinutes(16).ToString("HH:mm"), "처방 입력 · 설명", backdrop.Doctor]),
             new([measured.AddMinutes(19).ToString("HH:mm"), "복약·생활 교육", "외래간호"]),
             new([measured.AddMinutes(24).ToString("HH:mm"), "다음 예약 안내", "외래간호"], Theme.Muted),
-        ], patient.VisitDate);
+        ], visitDate);
 
         var now = DateTime.Now;
         _worklist.Load(
