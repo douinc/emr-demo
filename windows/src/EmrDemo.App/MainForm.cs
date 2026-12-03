@@ -163,7 +163,7 @@ sealed class MainForm : Form
             Dock = DockStyle.Fill,
             ColumnCount = 4,
             RowCount = 1,
-            Padding = new Padding(2, 3, 2, 3),
+            Padding = new Padding(2, 3, 2, 1),
             BackColor = Theme.Face,
         };
         main.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, LeftWidth));
@@ -305,7 +305,30 @@ sealed class MainForm : Form
     Control BuildChartColumn()
     {
         _formView.Control.Dock = DockStyle.Fill;
-        return _chartColumn = Stack((_recordBar, 28), (_chartTitle, 20), (_chart.Control, 0));
+        // 제목과 기록 단추 줄을 한 줄에 둔다(서식이 보이는 높이를 늘린다). 컨트롤 순서는 단추 줄, 제목, 차트·서식이다:
+        // 제목 라벨 바로 다음 형제가 차트·서식이어야 한다(프로브가 그렇게 찾는다).
+        _chartColumn = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            ColumnCount = 2,
+            RowCount = 2,
+            Margin = new Padding(2, 0, 2, 0),
+            BackColor = Theme.Face,
+        };
+        _chartColumn.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 200));
+        _chartColumn.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        _chartColumn.RowStyles.Add(new RowStyle(SizeType.Absolute, LogicalToDeviceUnits(26)));
+        _chartColumn.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        _recordBar.Dock = DockStyle.Fill;
+        _recordBar.Margin = Padding.Empty;
+        _chartTitle.Margin = Padding.Empty;
+        _chart.Control.Dock = DockStyle.Fill;
+        _chart.Control.Margin = new Padding(0, 2, 0, 0);
+        _chartColumn.Controls.Add(_recordBar, 1, 0);
+        _chartColumn.Controls.Add(_chartTitle, 0, 0);
+        _chartColumn.Controls.Add(_chart.Control, 0, 1);
+        _chartColumn.SetColumnSpan(_chart.Control, 2);
+        return _chartColumn;
     }
 
     /// <summary>
@@ -319,8 +342,9 @@ sealed class MainForm : Form
         if (!_chartColumn.Controls.Contains(show))
         {
             _chartColumn.Controls.Remove(hide);
-            show.Margin = Padding.Empty;
-            _chartColumn.Controls.Add(show, 0, 2);
+            show.Margin = new Padding(0, 2, 0, 0);
+            _chartColumn.Controls.Add(show, 0, 1);
+            _chartColumn.SetColumnSpan(show, 2);
         }
 
         _main.SuspendLayout();
@@ -387,7 +411,7 @@ sealed class MainForm : Form
         {
             Name = name,
             Text = text,
-            Size = new Size(68, 23),
+            Size = new Size(62, 23),
             FlatStyle = FlatStyle.System,
             Margin = new Padding(3, 0, 0, 0),
         };
@@ -540,6 +564,7 @@ sealed class MainForm : Form
         _chartTitle.Text = form is not null
             ? $"서식 : {form.Title} - {patient.Name} ({patient.Id})"
             : $"차트 조회 : {patient.Name} ({patient.Id})";
+        _chartColumn.ColumnStyles[0].Width = TextRenderer.MeasureText(_chartTitle.Text, _chartTitle.Font).Width + LogicalToDeviceUnits(14);
         ShowBackdrop(patient, form);
 
         SetFormMode(form is not null);
