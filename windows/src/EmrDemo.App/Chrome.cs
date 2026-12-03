@@ -197,7 +197,7 @@ sealed class RibbonBar : Painted
     public RibbonBar()
     {
         Dock = DockStyle.Top;
-        Height = 56;
+        Height = 44;
     }
 
     public event Action<string>? ItemClicked;
@@ -226,7 +226,7 @@ sealed class RibbonBar : Painted
                 continue;
             }
 
-            var bounds = new Rectangle(x, D(3), D(55), Height - D(7));
+            var bounds = new Rectangle(x, D(2), D(55), Height - D(4));
             if (bounds.Right > limit)
             {
                 break;
@@ -237,9 +237,9 @@ sealed class RibbonBar : Painted
                 Draw.Box(g, bounds, Theme.Hot, Theme.HotLine);
             }
 
-            Draw.Text(g, item.Glyph, Theme.Glyph, new Rectangle(bounds.X, bounds.Y + D(3), bounds.Width, D(26)), item.Tint,
+            Draw.Text(g, item.Glyph, Theme.Glyph, new Rectangle(bounds.X, bounds.Y, bounds.Width, D(24)), item.Tint,
                 HorizontalAlignment.Center);
-            Draw.Text(g, item.Caption, Theme.Font, new Rectangle(bounds.X, bounds.Bottom - D(18), bounds.Width, D(16)),
+            Draw.Text(g, item.Caption, Theme.Font, new Rectangle(bounds.X, bounds.Bottom - D(16), bounds.Width, D(15)),
                 Color.Black, HorizontalAlignment.Center);
             _hits.Add((bounds, item));
             x += D(55);
@@ -254,15 +254,15 @@ sealed class RibbonBar : Painted
         Draw.Line(g, Theme.Line2, area.X, D(6), area.X, Height - D(8));
         var text = new Rectangle(area.X + D(86), 0, area.Width - D(94), Height);
         Draw.Text(g, $"{Roster.UserDepartment}  {Roster.UserName} (전문의)", Theme.Bold,
-            new Rectangle(text.X, D(5), text.Width, D(16)), Theme.CaptionText, HorizontalAlignment.Right);
+            new Rectangle(text.X, D(1), text.Width, D(15)), Theme.CaptionText, HorizontalAlignment.Right);
         Draw.Text(g, "근무 D (07:00~15:00)  ·  내선 5119", Theme.Font,
-            new Rectangle(text.X, D(21), text.Width, D(14)), Theme.Muted, HorizontalAlignment.Right);
+            new Rectangle(text.X, D(15), text.Width, D(14)), Theme.Muted, HorizontalAlignment.Right);
         var now = DateTime.Now;
         Draw.Text(g, $"{now:yyyy-MM-dd} ({Weekdays[(int)now.DayOfWeek]}) {now:HH:mm:ss}", Theme.Bold,
-            new Rectangle(text.X, D(35), text.Width, D(16)), Color.Black, HorizontalAlignment.Right);
+            new Rectangle(text.X, D(28), text.Width, D(15)), Color.Black, HorizontalAlignment.Right);
 
-        PaintBadge(g, new Rectangle(area.X + D(10), D(10), D(32), D(34)), "", "3", "알림");
-        PaintBadge(g, new Rectangle(area.X + D(46), D(10), D(32), D(34)), "", "5", "쪽지");
+        PaintBadge(g, new Rectangle(area.X + D(10), D(4), D(32), D(34)), "", "3", "알림");
+        PaintBadge(g, new Rectangle(area.X + D(46), D(4), D(32), D(34)), "", "5", "쪽지");
     }
 
     void PaintBadge(Graphics g, Rectangle r, string glyph, string count, string caption)
@@ -321,6 +321,12 @@ sealed class PatientBanner : Painted
     const int RowStep = 21;
     const int Left0 = 5;
     const int Top0 = 4;
+    const int Columns = 9;
+    const int TallHeight = 72;
+    const int ShortHeight = 49;
+
+    /// <summary>칸 아홉 개의 오른쪽에 주의정보를 둘 자리가 있는 폭.</summary>
+    const int WideWidth = Left0 + Columns * (LabelWidth + ValueWidth + Gap) + 420;
 
     readonly Label _noCaption = new()
     {
@@ -348,7 +354,7 @@ sealed class PatientBanner : Painted
     public PatientBanner()
     {
         Dock = DockStyle.Top;
-        Height = 72;
+        Height = TallHeight;
         Controls.Add(_noCaption);
         Controls.Add(_no);
     }
@@ -409,6 +415,20 @@ sealed class PatientBanner : Painted
         return new Rectangle(label.Right - 1, label.Y, D(ValueWidth), label.Height);
     }
 
+    /// <summary>창이 넓으면 주의정보가 칸 오른쪽으로 올라가 띠가 두 줄이 된다(서식이 보이는 높이를 늘린다).</summary>
+    bool Wide => Width >= D(WideWidth);
+
+    protected override void OnSizeChanged(EventArgs e)
+    {
+        base.OnSizeChanged(e);
+        var height = D(Wide ? ShortHeight : TallHeight);
+        if (Height != height)
+        {
+            Height = height;
+            Invalidate();
+        }
+    }
+
     protected override void OnLayout(LayoutEventArgs levent)
     {
         base.OnLayout(levent);
@@ -460,9 +480,11 @@ sealed class PatientBanner : Painted
 
     void PaintAlerts(Graphics g)
     {
-        var y = D(Top0 + 2 * RowStep + 1);
+        var wide = Wide;
+        var left = wide ? D(Left0 + Columns * (LabelWidth + ValueWidth + Gap) + 4) : D(Left0);
+        var y = wide ? D(Top0) : D(Top0 + 2 * RowStep + 1);
         var height = D(RowHeight);
-        var caption = new Rectangle(D(Left0), y, D(LabelWidth), height);
+        var caption = new Rectangle(left, y, D(LabelWidth), height);
         Draw.Box(g, caption, ColorTranslator.FromHtml("#fbe9e7"), Theme.Line);
         Draw.Text(g, "주의정보", Theme.Bold, caption, Theme.High, HorizontalAlignment.Center);
         var x = caption.Right + D(6);
@@ -480,7 +502,10 @@ sealed class PatientBanner : Painted
             x += width + D(5);
         }
 
-        Draw.Text(g, _footer, Theme.Font, new Rectangle(x + D(10), y, Width - x - D(18), height), Theme.Muted, HorizontalAlignment.Right);
+        var footer = wide
+            ? new Rectangle(left, D(Top0 + RowStep), Width - left - D(8), height)
+            : new Rectangle(x + D(10), y, Width - x - D(18), height);
+        Draw.Text(g, _footer, Theme.Font, footer, Theme.Muted, HorizontalAlignment.Right);
     }
 }
 
@@ -494,7 +519,7 @@ sealed class DocTabs : Painted
     public DocTabs()
     {
         Dock = DockStyle.Top;
-        Height = 24;
+        Height = 22;
     }
 
     public void SetActive(string name)
@@ -756,7 +781,7 @@ sealed class TablePanel : Painted
     }
 }
 
-/// <summary>기록 작성 도구 줄. 왼쪽 단추들은 모양만이고, 오른쪽에 진짜 단추(초기화·새로고침·저장)를 얹는다.</summary>
+/// <summary>기록 작성 도구 줄(제목 라벨 오른쪽). 왼쪽 단추들은 모양만이고, 오른쪽에 진짜 단추(초기화·새로고침·저장)를 얹는다.</summary>
 sealed class RecordBar : Painted
 {
     static readonly string[] Buttons = ["신규", "이전기록", "기록복사", "상용구", "임시저장", "인쇄", "전자서명"];
@@ -768,7 +793,7 @@ sealed class RecordBar : Painted
         AutoSizeMode = AutoSizeMode.GrowAndShrink,
         WrapContents = false,
         BackColor = Color.Transparent,
-        Padding = new Padding(0, 2, 2, 0),
+        Padding = new Padding(0, 1, 2, 0),
         Margin = Padding.Empty,
     };
 
@@ -776,7 +801,7 @@ sealed class RecordBar : Painted
 
     public RecordBar(params Control[] actions)
     {
-        Height = 28;
+        Height = 26;
         _actions.Controls.AddRange(actions);
         Controls.Add(_actions);
     }
@@ -796,12 +821,20 @@ sealed class RecordBar : Painted
         var x = D(4);
         foreach (var name in Buttons)
         {
-            var width = Draw.Measure(g, name, Theme.Font) + D(16);
-            Draw.Button(g, new Rectangle(x, D(4), width, Height - D(8)), name, Theme.Font);
+            var width = Draw.Measure(g, name, Theme.Font) + D(14);
+            if (x + width > _actions.Left - D(4))
+            {
+                break;
+            }
+
+            Draw.Button(g, new Rectangle(x, D(3), width, Height - D(7)), name, Theme.Font);
             x += width + D(3);
         }
 
-        Draw.Text(g, _status, Theme.Font, new Rectangle(x + D(8), 0, _actions.Left - x - D(12), Height), Theme.Muted);
+        if (_actions.Left - x - D(16) >= Draw.Measure(g, _status, Theme.Font))
+        {
+            Draw.Text(g, _status, Theme.Font, new Rectangle(x + D(8), 0, _actions.Left - x - D(12), Height), Theme.Muted);
+        }
     }
 }
 
