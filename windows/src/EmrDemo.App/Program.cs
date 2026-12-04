@@ -24,7 +24,7 @@ static class Program
         }
         catch (ArgumentException e)
         {
-            MessageBox.Show(e.Message + "\n\n사용법: EmrDemo.exe [--ui=standard|custom] [--data-dir=<경로>]",
+            MessageBox.Show(e.Message + "\n\n사용법: EmrDemo.exe [--ui=standard|custom] [--data-dir=<경로>] [--patient=<환자 번호>]",
                 "EmrDemo", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return 2;
         }
@@ -40,6 +40,11 @@ static class Program
             MessageBox.Show($"저장소를 열 수 없습니다 ({options.DataDir}).\n\n{e.Message}",
                 "EmrDemo", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return 3;
+        }
+        catch (ArgumentException e)
+        {
+            MessageBox.Show(e.Message, "EmrDemo", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            return 2;
         }
 
         Application.Run(form);

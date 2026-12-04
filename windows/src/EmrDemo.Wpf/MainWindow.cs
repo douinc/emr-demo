@@ -94,7 +94,8 @@ sealed class MainWindow : Window
         WireFields();
         InputBindings.Add(new KeyBinding(new ActionCommand(Save), Key.S, ModifierKeys.Control));
 
-        _patientList.SelectedIndex = 0;
+        var first = options.Patient is null ? 0 : _roster.FindIndex(p => p.Id == options.Patient);
+        _patientList.SelectedIndex = first >= 0 ? first : throw new ArgumentException($"환자 번호가 없습니다: {options.Patient}");
     }
 
     void ReleaseInitialSize()

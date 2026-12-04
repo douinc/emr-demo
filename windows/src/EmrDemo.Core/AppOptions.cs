@@ -6,12 +6,14 @@ public enum UiMode
     Custom,
 }
 
-public sealed record AppOptions(UiMode UiMode, string DataDir)
+/// <param name="Patient">처음에 열 환자 번호. 없으면 명단의 첫 환자를 연다.</param>
+public sealed record AppOptions(UiMode UiMode, string DataDir, string? Patient = null)
 {
     public static AppOptions Parse(IReadOnlyList<string> args, string defaultDataDir)
     {
         var uiMode = UiMode.Standard;
         var dataDir = defaultDataDir;
+        string? patient = null;
 
         foreach (var arg in args)
         {
@@ -28,13 +30,17 @@ public sealed record AppOptions(UiMode UiMode, string DataDir)
             {
                 dataDir = dir;
             }
+            else if (TryValue(arg, "--patient=", out var id))
+            {
+                patient = id;
+            }
             else
             {
                 throw new ArgumentException($"알 수 없는 인자: {arg}");
             }
         }
 
-        return new AppOptions(uiMode, dataDir);
+        return new AppOptions(uiMode, dataDir, patient);
     }
 
     static bool TryValue(string arg, string prefix, out string value)
