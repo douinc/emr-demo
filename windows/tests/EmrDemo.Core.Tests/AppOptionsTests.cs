@@ -32,8 +32,16 @@ public class AppOptionsTests
         Assert.Equal("C:\\probe\\run 1", options.DataDir);
     }
 
+    [Fact]
+    public void PatientArg_SetsFirstPatient()
+    {
+        Assert.Null(AppOptions.Parse([], DefaultDir).Patient);
+        Assert.Equal("00824917", AppOptions.Parse(["--patient=00824917"], DefaultDir).Patient);
+    }
+
     [Theory]
     [InlineData("--ui=vision")]
+    [InlineData("--patient=")]
     [InlineData("--ui=")]
     [InlineData("--data-dir=")]
     [InlineData("--layout=v2")]

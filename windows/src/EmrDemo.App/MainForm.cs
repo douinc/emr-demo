@@ -115,7 +115,8 @@ sealed class MainForm : Form
         BuildLayout();
         WireFields();
 
-        _patientList.SelectedIndex = 0;
+        var first = options.Patient is null ? 0 : _roster.FindIndex(p => p.Id == options.Patient);
+        _patientList.SelectedIndex = first >= 0 ? first : throw new ArgumentException($"환자 번호가 없습니다: {options.Patient}");
         _ribbon.ItemClicked += name => _message.Text = $"[{name}] 사용 권한이 없는 화면입니다.";
         var ticks = 0;
         _clock.Tick += (_, _) =>
